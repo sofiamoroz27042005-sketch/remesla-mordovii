@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Запись на мастер-классы — Ремёсла Мордовии</title>
+  <style>
+    :root {
+      --red: #8b1e1e;
+      --gold: #d4af37;
+      --cream: #faf7f2;
+      --dark: #2b2b2b;
+      --light-border: #e0d6c8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      margin: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: var(--red);
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+      border-bottom: 4px solid var(--gold);
+    }
+    header h1 { margin: 0 0 10px; font-size: 2.2em; }
+    header p { margin: 0; opacity: 0.9; }
+    main {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    section {
+      background: #fff;
+      border: 1px solid var(--light-border);
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    h2 {
+      color: var(--red);
+      margin-top: 0;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 8px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-top: 15px;
+      margin-bottom: 5px;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+      font-family: inherit;
+    }
+    button {
+      margin-top: 20px;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #6e1616; }
+    .note {
+      font-size: 0.9em;
+      color: #666;
+      margin-top: 10px;
+    }
+    .success {
+      background: #e8f5e9;
+      border-left: 4px solid #2e7d32;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 20px;
+      display: none;
+    }
+    .bookings-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+    .bookings-list li {
+      background: #fdfaf5;
+      border: 1px solid var(--light-border);
+      border-radius: 6px;
+      padding: 10px 15px;
+      margin-bottom: 10px;
+    }
+    .craft-info {
+      background: #fff8e7;
+      border-left: 4px solid var(--gold);
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 15px;
+      display: none;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--dark);
+      color: #ddd;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Мастер-классы по ремёслам Мордовии</h1>
+    <p>Выберите ремесло и забронируйте место</p>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>Выберите ремесло</h2>
+      <label for="craftSelect">Какое ремесло вам интересно?</label>
+      <select id="craftSelect">
+        <option value="">— Выберите из списка —</option>
+        <option value="wood">Резьба по дереву (Подлесная Тавла)</option>
+        <option value="matryoshka">Роспись матрёшек (Теньгушево)</option>
+        <option value="valenki">Валяние валенок (Урусово)</option>
+        <option value="lapti">Плетение лаптей и лозы</option>
+        <option value="ceramics">Художественная керамика</option>
+        <option value="embroidery">Мордовская вышивка и ткачество</option>
+      </select>
+      <div id="craftInfo" class="craft-info"></div>
+    </section>
+
+    <section>
+      <h2>Забронировать место</h2>
+      <form id="bookingForm">
+        <label for="name">Ваше имя *</label>
+        <input type="text" id="name" required placeholder="Например, Анна Иванова">
+
+        <label for="phone">Телефон или email *</label>
+        <input type="text" id="phone" required placeholder="Для связи с вами">
+
+        <label for="date">Дата мастер-класса *</label>
+        <input type="date" id="date" required>
+
+        <label for="people">Количество человек</label>
+        <select id="people">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+
+        <label for="comment">Пожелания (необязательно)</label>
+        <textarea id="comment" rows="3" placeholder="Например, удобное время"></textarea>
+
+        <button type="submit">Забронировать</button>
+      </form>
+      <div id="successBox" class="success"></div>
+    </section>
+
+    <section>
+      <h2>Ваши заявки</h2>
+      <p class="note">Здесь отображаются бронирования, сделанные на этом устройстве.</p>
+      <ul id="bookingsList" class="bookings-list"></ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Ремёсла Мордовии — учебный проект</p>
+  </footer>
+
+  <script>
+    const craftsData = {
+      wood: {
+        title: "Резьба по дереву",
+        desc: "Село Подлесная Тавла — известный центр резьбы по дереву. На мастер-классе вы познакомитесь с традиционной техникой и попробуете вырезать простой узор.",
+        master: "Мастера Союза «Эрмезь»"
+      },
+      matryoshka: {
+        title: "Роспись матрёшек",
+        desc: "Село Теньгушево славится изготовлением и росписью деревянных матрёшек. Вы распишете свою матрёшку под руководством мастера.",
+        master: "Теньгушевские мастера"
+      },
+      valenki: {
+        title: "Валяние валенок",
+        desc: "Село Урусово — центр валяльного промысла. Узнаете, как из шерсти получаются тёплые валенки, и попробуете валяние.",
+        master: "Урусовские мастера"
+      },
+      lapti: {
+        title: "Плетение лаптей и лозы",
+        desc: "Мордовские лапти отличаются косым плетением и характерными узорами. Научитесь основам плетения из лозы и лыка.",
+        master: "Мастера декоративно-прикладного искусства"
+      },
+      ceramics: {
+        title: "Художественная керамика",
+        desc: "Гончарное дело — древнее ремесло. Вы поработаете с глиной и создадите изделие с традиционным мордовским орнаментом.",
+        master: "Гончары Мордовии"
+      },
+      embroidery: {
+        title: "Мордовская вышивка и ткачество",
+        desc: "Познакомитесь с национальным орнаментом и освоите базовые приёмы вышивки или ткачества.",
+        master: "Мастера народной вышивки"
+      }
+    };
+
+    const craftSelect = document.getElementById('craftSelect');
+    const craftInfo = document.getElementById('craftInfo');
+    const bookingForm = document.getElementById('bookingForm');
+    const successBox = document.getElementById('successBox');
+    const bookingsList = document.getElementById('bookingsList');
+
+    craftSelect.addEventListener('change', () => {
+      const val = craftSelect.value;
+      if (!val) {
+        craftInfo.style.display = 'none';
+        return;
+      }
+      const c = craftsData[val];
+      craftInfo.innerHTML = `<strong>${c.title}</strong><br>${c.desc}<br><em>Мастер: ${c.master}</em>`;
+      craftInfo.style.display = 'block';
+    });
+
+    function loadBookings() {
+      const data = JSON.parse(localStorage.getItem('craftBookings') || '[]');
+      bookingsList.innerHTML = '';
+      if (data.length === 0) {
+        bookingsList.innerHTML = '<li>Пока нет заявок.</li>';
+        return;
+      }
+      data.forEach(b => {
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>${b.name}</strong> — ${b.craft}<br>Дата: ${b.date}, человек: ${b.people}<br>Контакт: ${b.phone}`;
+        bookingsList.appendChild(li);
+      });
+    }
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const craftVal = craftSelect.value;
+      if (!craftVal) {
+        alert('Пожалуйста, сначала выберите ремесло.');
+        return;
+      }
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const date = document.getElementById('date').value;
+      const people = document.getElementById('people').value;
+      const comment = document.getElementById('comment').value.trim();
+
+      const booking = {
+        name,
+        phone,
+        date,
+        people,
+        comment,
+        craft: craftsData[craftVal].title
+      };
+
+      const data = JSON.parse(localStorage.getItem('craftBookings') || '[]');
+      data.push(booking);
+      localStorage.setItem('craftBookings', JSON.stringify(data));
+
+      successBox.style.display = 'block';
+      successBox.innerHTML = `✅ Спасибо, <strong>${name}</strong>! Вы забронировали место на мастер-класс «<strong>${booking.craft}</strong>» на ${date}. Мы свяжемся с вами по контакту: ${phone}.`;
+
+      bookingForm.reset();
+      craftInfo.style.display = 'none';
+      loadBookings();
+    });
+
+    loadBookings();
+  </script>
+</body>
+</html>
