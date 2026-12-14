@@ -28,9 +28,12 @@ h1{font-size:26px;line-height:1.15;margin:0 0 8px}
 h2{font-size:18px;margin:18px 0 10px}
 p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.craft-card{border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff;cursor:pointer}
+.craft-card{border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff;cursor:pointer;transition:all .2s ease;user-select:none}
+.craft-card:hover{border-color:var(--red);box-shadow:var(--shadow);transform:translateY(-2px);background:#fff9fa}
+.craft-card.selected{border-color:var(--red);background:#fdecef;box-shadow:0 4px 12px rgba(179,18,44,.15)}
 .craft-card h3{margin:0 0 6px;font-size:14px}
 .craft-card p{margin:0;font-size:12px;color:var(--muted)}
+.craft-card b{color:var(--dark-red)}
 .afisha-list{display:grid;gap:12px}
 .afisha-card{border:1px solid #e7cf8a;background:#fffaf0;border-radius:16px;overflow:hidden}
 .afisha-img{height:150px;background:#f1e6cc;display:flex;align-items:center;justify-content:center;position:relative}
@@ -94,14 +97,17 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 
   <section class="panel active" id="panel-crafts">
     <h1>Планируйте путешествие по ремёслам Мордовии</h1>
-    <p class="lead">Это <strong>индивидуальные занятия</strong>: выберите ремесло, а так же удобную вам дату и время, и забронируйте место на мастер-класс.</p>
+    <p class="lead">Выберите ремесло, посмотрите афишу и забронируйте место на мастер-класс.</p>
     <h2>Основные ремёсла</h2>
     <div class="grid2" id="craftsGrid"></div>
   </section>
 
   <section class="panel" id="panel-afisha">
     <h1>Афиша групповых мастер-классов</h1>
-    <p class="lead">Это <strong>групповые занятия</strong>: вместе с вами в мастерской работают другие участники. В стоимость входят материалы, инструменты и помощь мастера. Нажмите «Записаться», чтобы выбрать ремесло и удобную дату.</p>
+    <p class="lead">Это <strong>групповые занятия</strong>: вместе с вами в мастерской работают другие участники. В стоимость входят материалы, инструменты и помощь мастера. Нажмите «Записаться», чтобы выбрать мастер-класс.</p>
+    <div id="afishaFilterBar" style="display:none;margin-bottom:12px">
+      <button class="btn-ghost" id="showAllBtn" style="margin-top:0">Показать все мастер-классы</button>
+    </div>
     <div class="afisha-list" id="afishaList"></div>
   </section>
 
@@ -135,12 +141,7 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
         </div>
       </div>
       <div class="field"><label>Пожелания</label><textarea id="comment" rows="2"></textarea></div>
-
-      <div class="total-box">
-        <span>Итого к оплате:</span>
-        <strong id="totalPrice">0 ₽</strong>
-      </div>
-
+      <div class="total-box"><span>Итого к оплате:</span><strong id="totalPrice">0 ₽</strong></div>
       <button class="btn-primary" id="bookBtn">Забронировать место</button>
       <button class="btn-ghost" id="clearBtn">Очистить форму</button>
       <div class="success" id="successBox"></div>
@@ -190,6 +191,15 @@ const places = [
   {key:"embroidery",name:"Саранск (центр)",lat:54.183,lng:45.174,mode:"Городской транспорт",how:"Мастерские в центре Саранска, удобно на троллейбусе/автобусе."}
 ];
 
+const craftSelect = document.getElementById('craftSelect');
+afishaData.forEach(mk=>{
+  const c = craftsData[mk.craft];
+  const opt = document.createElement('option');
+  opt.value = mk.id;
+  opt.textContent = `${c.title} — ${mk.date}, ${mk.time} — ${mk.price} ₽`;
+  craftSelect.appendChild(opt);
+});
+
 function switchTab(tab){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.getElementById('panel-'+tab).classList.add('active');
@@ -201,48 +211,60 @@ document.querySelectorAll('.tab, .bottom-nav button').forEach(b=>{
   b.addEventListener('click',()=>switchTab(b.dataset.tab));
 });
 
+let selectedCraft = null;
+const afishaList = document.getElementById('afishaList');
+const afishaFilterBar = document.getElementById('afishaFilterBar');
+
+function renderAfisha(filter){
+  afishaList.innerHTML = '';
+  const list = filter ? afishaData.filter(x=>x.craft===filter) : afishaData;
+  list.forEach(item=>{
+    const c = craftsData[item.craft];
+    const card = document.createElement('div');
+    card.className='afisha-card';
+    card.innerHTML = `
+      <div class="afisha-img">${item.svg}<span class="badge-group">Групповой</span></div>
+      <div class="afisha-body">
+        <div class="afisha-date">${item.date}, ${item.time}</div>
+        <div class="afisha-title">${c.title}</div>
+        <div class="afisha-meta"><strong>Что будем делать:</strong> ${item.work}<br>Место: ${item.place}<br>Мастер: ${item.teacher}</div>
+        <div class="afisha-price">Стоимость: ${item.price} ₽ / чел.</div>
+        <button type="button">Записаться</button>
+      </div>`;
+    card.querySelector('button').onclick = ()=>{
+      craftSelect.value = item.id;
+      document.getElementById('date').value = item.isoDate;
+      document.getElementById('time').value = item.time;
+      updateTotal();
+      switchTab('booking');
+    };
+    afishaList.appendChild(card);
+  });
+  afishaFilterBar.style.display = filter ? 'block' : 'none';
+}
+
+document.getElementById('showAllBtn').onclick = ()=>{
+  selectedCraft = null;
+  document.querySelectorAll('.craft-card').forEach(x=>x.classList.remove('selected'));
+  renderAfisha(null);
+};
+
 const craftsGrid = document.getElementById('craftsGrid');
 Object.entries(craftsData).forEach(([key,c])=>{
   const prices = afishaData.filter(a=>a.craft===key).map(a=>a.price);
   const min = prices.length ? Math.min(...prices) : 0;
   const d = document.createElement('div');
   d.className='craft-card';
+  d.dataset.craft = key;
   d.innerHTML = `<h3>${c.title}</h3><p>${c.place} — ${c.desc}<br><b>от ${min} ₽</b></p>`;
-  d.onclick = ()=>{switchTab('afisha');};
-  craftsGrid.appendChild(d);
-});
-
-const craftSelect = document.getElementById('craftSelect');
-afishaData.forEach(mk=>{
-  const c = craftsData[mk.craft];
-  const opt = document.createElement('option');
-  opt.value = mk.id;
-  opt.textContent = `${c.title} — ${mk.date}, ${mk.time} — ${mk.price} ₽`;
-  craftSelect.appendChild(opt);
-});
-
-const afishaList = document.getElementById('afishaList');
-afishaData.forEach(item=>{
-  const c = craftsData[item.craft];
-  const card = document.createElement('div');
-  card.className='afisha-card';
-  card.innerHTML = `
-    <div class="afisha-img">${item.svg}<span class="badge-group">Групповой</span></div>
-    <div class="afisha-body">
-      <div class="afisha-date">${item.date}, ${item.time}</div>
-      <div class="afisha-title">${c.title}</div>
-      <div class="afisha-meta"><strong>Что будем делать:</strong> ${item.work}<br>Место: ${item.place}<br>Мастер: ${item.teacher}</div>
-      <div class="afisha-price">Стоимость: ${item.price} ₽ / чел.</div>
-      <button type="button">Записаться</button>
-    </div>`;
-  card.querySelector('button').onclick = ()=>{
-    craftSelect.value = item.id;
-    document.getElementById('date').value = item.isoDate;
-    document.getElementById('time').value = item.time;
-    updateTotal();
-    switchTab('booking');
+  d.onclick = ()=>{
+    selectedCraft = key;
+    document.querySelectorAll('.craft-card').forEach(x=>x.classList.remove('selected'));
+    d.classList.add('selected');
+    renderAfisha(key);
+    switchTab('afisha');
   };
-  afishaList.appendChild(card);
+  craftsGrid.appendChild(d);
 });
 
 function initMap(){
@@ -335,20 +357,4 @@ document.getElementById('bookBtn').onclick = async ()=>{
   localStorage.setItem('craftBookings',JSON.stringify(data));
   loadBookings();
 
-  showMsg(successBox,`✅ Спасибо, <strong>${name}</strong>! Вы забронировали «${booking.craft}» на ${date}${time?', '+time:''}. Стоимость: <strong>${total} ₽</strong>.`);
-
-  craftSelect.value='';
-  document.getElementById('name').value='';
-  document.getElementById('contact').value='';
-  document.getElementById('date').value='';
-  document.getElementById('time').value='';
-  document.getElementById('comment').value='';
-  count=1;countEl.textContent='1';
-  updateTotal();
-};
-
-updateTotal();
-loadBookings();
-</script>
-</body>
-</html>
+  showMsg(successBox,`✅ Спасибо, <strong>${name}</strong>! Вы забронировали «${booking.craft}» на ${date}${time?', '+time:''}. Стоимость: <strong>${total}
