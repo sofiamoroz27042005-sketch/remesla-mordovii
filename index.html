@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Мордовия — Ремёсла, афиша и карта</title>
 
-<!-- Leaflet для карты (бесплатно, без ключа) -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -19,7 +18,6 @@
 body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
 .app{max-width:430px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,.08);padding-bottom:92px;position:relative}
 
-/* Верхняя панель */
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:10px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo-icon{width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
@@ -29,15 +27,12 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color
 .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;cursor:pointer}
 .icon-btn .badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 
-/* ВКЛАДКИ */
 .tabs{display:flex;gap:6px;padding:0 12px;border-bottom:1px solid var(--border);overflow-x:auto}
 .tab{flex:1;min-width:78px;text-align:center;padding:12px 8px;border:none;background:transparent;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;font-family:inherit;white-space:nowrap}
 .tab.active{color:var(--text);font-weight:700;border-bottom-color:var(--red)}
 
-/* орнамент */
 .ornament{height:16px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 14px);opacity:.7}
 
-/* Контент вкладок */
 .panel{display:none;padding:16px}
 .panel.active{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -46,34 +41,31 @@ h1{font-size:26px;line-height:1.15;margin:0 0 8px}
 h2{font-size:18px;margin:18px 0 10px}
 p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 
-/* Карточки ремёсел */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .craft-card{border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff;cursor:pointer;transition:.2s}
 .craft-card:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:var(--shadow)}
 .craft-card h3{margin:0 0 6px;font-size:14px}
 .craft-card p{margin:0;font-size:12px;color:var(--muted)}
 
-/* Афиша */
 .afisha-list{display:grid;gap:12px}
 .afisha-card{border:1px solid #e7cf8a;background:#fffaf0;border-radius:16px;overflow:hidden}
-.afisha-img{height:150px;background:#f1e6cc;display:flex;align-items:center;justify-content:center}
+.afisha-img{height:150px;background:#f1e6cc;display:flex;align-items:center;justify-content:center;position:relative}
 .afisha-img svg{width:100%;height:100%}
+.badge-group{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
 .afisha-body{padding:12px}
 .afisha-date{font-weight:800;color:var(--red);font-size:14px}
 .afisha-title{font-weight:700;margin:4px 0}
 .afisha-meta{font-size:12.5px;color:#555;line-height:1.4}
 .afisha-body button{margin-top:10px;width:100%;padding:10px;border:none;border-radius:10px;background:var(--red);color:#fff;font-weight:700;cursor:pointer;font-size:13px}
 
-/* Карта */
 #map{height:340px;border-radius:16px;border:1px solid var(--border);margin-bottom:14px}
+.route-list{display:grid;gap:10px}
 .route-box{border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff;margin-bottom:10px}
 .route-box h3{margin:0 0 6px;font-size:15px}
 .route-box p{margin:0;font-size:13px;color:#444}
 .route-box .mode{display:inline-block;background:#fdecef;color:var(--red);font-size:12px;padding:3px 8px;border-radius:999px;font-weight:700;margin-bottom:6px}
-.route-list{display:grid;gap:10px}
 .route-box button{margin-top:8px;padding:8px 12px;border:none;border-radius:8px;background:var(--dark-red);color:#fff;font-size:12px;cursor:pointer}
 
-/* Форма */
 .card{border:1px solid var(--border);border-radius:16px;padding:12px;background:#fafbfc;box-shadow:0 6px 18px rgba(0,0,0,.04)}
 .field{border:1px solid var(--border);border-radius:12px;background:#fff;padding:8px 12px;margin-bottom:10px}
 .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
@@ -89,7 +81,6 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 .bookings-list{list-style:none;padding:0;margin:10px 0}
 .bookings-list li{background:#fafbfc;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px}
 
-/* Нижняя навигация (дублирует вкладки для удобства) */
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 0;font-size:11px;color:var(--muted);z-index:500}
 .bottom-nav button{border:none;background:transparent;font-family:inherit;font-size:11px;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 10px}
 .bottom-nav button.active{color:var(--red);font-weight:700}
@@ -112,7 +103,6 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
     </div>
   </div>
 
-  <!-- ВКЛАДКИ -->
   <div class="tabs" role="tablist">
     <button class="tab active" data-tab="crafts" role="tab">Ремёсла</button>
     <button class="tab" data-tab="afisha" role="tab">Афиша</button>
@@ -121,7 +111,6 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
   </div>
   <div class="ornament"></div>
 
-  <!-- Вкладка РЕМЁСЛА -->
   <section class="panel active" id="panel-crafts">
     <h1>Планируйте путешествие по ремёслам Мордовии</h1>
     <p class="lead">Выберите ремесло, посмотрите афишу и забронируйте место на мастер-класс.</p>
@@ -129,14 +118,12 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
     <div class="grid2" id="craftsGrid"></div>
   </section>
 
-  <!-- Вкладка АФИША ГРУППОВЫХ МАСТЕР-КЛАССОВ -->
- <section class="panel" id="panel-afisha">
+  <section class="panel" id="panel-afisha">
     <h1>Афиша групповых мастер-классов</h1>
     <p class="lead">Это <strong>групповые занятия</strong>: вместе с вами в мастерской работают другие участники. В стоимость входят материалы, инструменты и помощь мастера. Нажмите «Записаться», чтобы выбрать ремесло и удобную дату.</p>
     <div class="afisha-list" id="afishaList"></div>
   </section>
 
-  <!-- Вкладка КАРТА -->
   <section class="panel" id="panel-map">
     <h1>Карта мастерских</h1>
     <p class="lead">Нажмите на точку на карте, чтобы узнать, как добраться.</p>
@@ -145,7 +132,6 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
     <div class="route-list" id="routeList"></div>
   </section>
 
-  <!-- Вкладка ЗАПИСЬ -->
   <section class="panel" id="panel-booking">
     <h1>Забронировать место</h1>
     <div class="card">
@@ -178,6 +164,11 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
       </div>
 
       <div class="field">
+        <label>Время</label>
+        <input type="text" id="time" readonly placeholder="Выберите мастер-класс в афише">
+      </div>
+
+      <div class="field">
         <label>Количество человек</label>
         <div class="counter-row">
           <div class="counter">
@@ -204,7 +195,6 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
     <ul class="bookings-list" id="bookingsList"></ul>
   </section>
 
-  <!-- Нижняя навигация -->
   <div class="bottom-nav">
     <button data-tab="crafts" class="active"><span class="ico">🏠</span>Ремёсла</button>
     <button data-tab="afisha"><span class="ico">📅</span>Афиша</button>
@@ -215,7 +205,6 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 </div>
 
 <script>
-/* ============ ДАННЫЕ ============ */
 const craftsData = {
   wood: { title:"Резьба по дереву", place:"Подлесная Тавла", desc:"Союз «Эрмезь», традиционная резьба" },
   matryoshka: { title:"Роспись матрёшек", place:"Теньгушево", desc:"Деревянные матрёшки и роспись" },
@@ -225,36 +214,21 @@ const craftsData = {
   embroidery: { title:"Мордовская вышивка и ткачество", place:"Саранск", desc:"Национальный орнамент" }
 };
 
-/* Афиша: примеры работ + ближайшие занятия. Иллюстрации — встроенные SVG, чтобы не зависеть от внешних картинок.
-   При желании замените svg на <img src="images/xxx.jpg"> */
 const afishaData = [
-  { date:"20 января 2026", time:"11:00", craft:"wood", place:"Подлесная Тавла", teacher:"Союз «Эрмезь»", work:"Резная деревянная шкатулка с мордовским орнаментом",
-    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><rect x="120" y="70" width="160" height="80" rx="10" fill="#8b5a2b"/><rect x="135" y="85" width="130" height="50" rx="6" fill="#a9713a"/><path d="M150 110 h100 M160 95 h80" stroke="#5a3717" stroke-width="4"/><circle cx="200" cy="110" r="14" fill="#d4af37"/></svg>` },
-  { date:"25 января 2026", time:"14:00", craft:"matryoshka", place:"Теньгушево", teacher:"Теньгушевские мастера", work:"Роспись матрёшки: пример готовой работы",
-    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="200" cy="110" rx="38" ry="55" fill="#b3122c"/><circle cx="200" cy="70" r="24" fill="#f5d7a1"/><path d="M180 90 q20 20 40 0" fill="none" stroke="#fff" stroke-width="5"/><circle cx="192" cy="68" r="3" fill="#222"/><circle cx="208" cy="68" r="3" fill="#222"/></svg>` },
-  { date:"1 февраля 2026", time:"12:00", craft:"valenki", place:"Урусово", teacher:"Урусовские мастера", work:"Валяние валенок: от шерсти до готовой пары",
-    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><path d="M140 80 q20 -30 50 -10 v70 h-50 z" fill="#9aa7b5"/><path d="M210 80 q20 -30 50 -10 v70 h-50 z" fill="#7f8c9b"/><rect x="130" y="140" width="150" height="10" fill="#5b6672"/></svg>` },
-  { date:"8 февраля 2026", time:"15:00", craft:"embroidery", place:"Саранск", teacher:"Мастера вышивки", work:"Мордовская вышивка: орнамент и техника",
-    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><g stroke="#b3122c" stroke-width="5" fill="none"><path d="M80 100 l30 -30 l30 30 l-30 30 z"/><path d="M180 100 l30 -30 l30 30 l-30 30 z"/><path d="M280 100 l30 -30 l30 30 l-30 30 z"/></g></svg>` },
-  { date:"15 февраля 2026", time:"13:00", craft:"ceramics", place:"Саранск", teacher:"Гончары Мордовии", work:"Лепка глиняной игрушки с мордовским орнаментом",
-    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><ellipse cx="200" cy="120" rx="50" ry="40" fill="#c07a4a"/><rect x="185" y="60" width="30" height="30" rx="8" fill="#a85f33"/><circle cx="185" cy="125" r="5" fill="#fff"/><circle cx="215" cy="125" r="5" fill="#fff"/></svg>` },
-  { date:"22 февраля 2026", time:"11:30", craft:"lapti", place:"Мордовия", teacher:"Мастера плетения", work:"Плетение лаптей: косое плетение и узоры",
-    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M120 120 q40 -40 80 0 q40 40 80 0" fill="none" stroke="#8a6b3a" stroke-width="8"/><path d="M120 140 q40 -40 80 0 q40 40 80 0" fill="none" stroke="#a9854a" stroke-width="6"/></svg>` },
-  { date:"1 марта 2026", time:"12:00", craft:"wood", place:"Подлесная Тавла", teacher:"Союз «Эрмезь»", work:"Резьба деревянной ложки и простого узора",
-    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><ellipse cx="150" cy="100" rx="30" ry="22" fill="#8b5a2b"/><rect x="175" y="94" width="120" height="12" rx="6" fill="#a9713a"/></svg>` },
-  { date:"8 марта 2026", time:"14:00", craft:"embroidery", place:"Саранск", teacher:"Мастера вышивки", work:"Вышивка бисером: мордовский узор",
-    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><g fill="#b3122c"><circle cx="120" cy="100" r="7"/><circle cx="145" cy="80" r="7"/><circle cx="170" cy="100" r="7"/><circle cx="145" cy="120" r="7"/><circle cx="220" cy="90" r="7"/><circle cx="245" cy="110" r="7"/><circle cx="270" cy="90" r="7"/></g></svg>` },
-  { date:"15 марта 2026", time:"11:00", craft:"valenki", place:"Урусово", teacher:"Урусовские мастера", work:"Художественное валяние: панно из шерсти",
-    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><rect x="110" y="60" width="180" height="90" rx="10" fill="#9aa7b5"/><path d="M140 110 q30 -30 60 0 q30 30 60 0" fill="none" stroke="#fff" stroke-width="6"/></svg>` },
-  { date:"22 марта 2026", time:"13:30", craft:"ceramics", place:"Саранск", teacher:"Гончары Мордовии", work:"Гончарный круг: горшок своими руками",
-    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><path d="M150 70 q50 -20 100 0 v80 q-50 20 -100 0 z" fill="#c07a4a"/><rect x="140" y="155" width="120" height="10" rx="5" fill="#8a5a36"/></svg>` },
-  { date:"29 марта 2026", time:"12:00", craft:"matryoshka", place:"Теньгушево", teacher:"Теньгушевские мастера", work:"Семейная матрёшка: роспись набора",
-    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="140" cy="110" rx="26" ry="40" fill="#b3122c"/><ellipse cx="200" cy="105" rx="30" ry="46" fill="#8a0d21"/><ellipse cx="262" cy="110" rx="26" ry="40" fill="#b3122c"/></svg>` },
-  { date:"5 апреля 2026", time:"11:00", craft:"lapti", place:"Мордовия", teacher:"Мастера плетения", work:"Плетение из ивовой лозы: корзина",
-    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M140 90 q60 -40 120 0 l-15 80 h-90 z" fill="#a9854a"/><path d="M140 90 q60 -25 120 0" fill="none" stroke="#6f552c" stroke-width="6"/></svg>` }
+  { date:"20 января 2026", isoDate:"2026-01-20", time:"11:00", craft:"wood", place:"Подлесная Тавла", teacher:"Союз «Эрмезь»", work:"Резная деревянная шкатулка с мордовским орнаментом", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><rect x="120" y="70" width="160" height="80" rx="10" fill="#8b5a2b"/><rect x="135" y="85" width="130" height="50" rx="6" fill="#a9713a"/><path d="M150 110 h100 M160 95 h80" stroke="#5a3717" stroke-width="4"/><circle cx="200" cy="110" r="14" fill="#d4af37"/></svg>` },
+  { date:"25 января 2026", isoDate:"2026-01-25", time:"14:00", craft:"matryoshka", place:"Теньгушево", teacher:"Теньгушевские мастера", work:"Роспись матрёшки: пример готовой работы", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="200" cy="110" rx="38" ry="55" fill="#b3122c"/><circle cx="200" cy="70" r="24" fill="#f5d7a1"/><path d="M180 90 q20 20 40 0" fill="none" stroke="#fff" stroke-width="5"/><circle cx="192" cy="68" r="3" fill="#222"/><circle cx="208" cy="68" r="3" fill="#222"/></svg>` },
+  { date:"1 февраля 2026", isoDate:"2026-02-01", time:"12:00", craft:"valenki", place:"Урусово", teacher:"Урусовские мастера", work:"Валяние валенок: от шерсти до готовой пары", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><path d="M140 80 q20 -30 50 -10 v70 h-50 z" fill="#9aa7b5"/><path d="M210 80 q20 -30 50 -10 v70 h-50 z" fill="#7f8c9b"/><rect x="130" y="140" width="150" height="10" fill="#5b6672"/></svg>` },
+  { date:"8 февраля 2026", isoDate:"2026-02-08", time:"15:00", craft:"embroidery", place:"Саранск", teacher:"Мастера вышивки", work:"Мордовская вышивка: орнамент и техника", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><g stroke="#b3122c" stroke-width="5" fill="none"><path d="M80 100 l30 -30 l30 30 l-30 30 z"/><path d="M180 100 l30 -30 l30 30 l-30 30 z"/><path d="M280 100 l30 -30 l30 30 l-30 30 z"/></g></svg>` },
+  { date:"15 февраля 2026", isoDate:"2026-02-15", time:"13:00", craft:"ceramics", place:"Саранск", teacher:"Гончары Мордовии", work:"Лепка глиняной игрушки с мордовским орнаментом", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><ellipse cx="200" cy="120" rx="50" ry="40" fill="#c07a4a"/><rect x="185" y="60" width="30" height="30" rx="8" fill="#a85f33"/><circle cx="185" cy="125" r="5" fill="#fff"/><circle cx="215" cy="125" r="5" fill="#fff"/></svg>` },
+  { date:"22 февраля 2026", isoDate:"2026-02-22", time:"11:30", craft:"lapti", place:"Мордовия", teacher:"Мастера плетения", work:"Плетение лаптей: косое плетение и узоры", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M120 120 q40 -40 80 0 q40 40 80 0" fill="none" stroke="#8a6b3a" stroke-width="8"/><path d="M120 140 q40 -40 80 0 q40 40 80 0" fill="none" stroke="#a9854a" stroke-width="6"/></svg>` },
+  { date:"1 марта 2026", isoDate:"2026-03-01", time:"12:00", craft:"wood", place:"Подлесная Тавла", teacher:"Союз «Эрмезь»", work:"Резьба деревянной ложки и простого узора", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><ellipse cx="150" cy="100" rx="30" ry="22" fill="#8b5a2b"/><rect x="175" y="94" width="120" height="12" rx="6" fill="#a9713a"/></svg>` },
+  { date:"8 марта 2026", isoDate:"2026-03-08", time:"14:00", craft:"embroidery", place:"Саранск", teacher:"Мастера вышивки", work:"Вышивка бисером: мордовский узор", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><g fill="#b3122c"><circle cx="120" cy="100" r="7"/><circle cx="145" cy="80" r="7"/><circle cx="170" cy="100" r="7"/><circle cx="145" cy="120" r="7"/><circle cx="220" cy="90" r="7"/><circle cx="245" cy="110" r="7"/><circle cx="270" cy="90" r="7"/></g></svg>` },
+  { date:"15 марта 2026", isoDate:"2026-03-15", time:"11:00", craft:"valenki", place:"Урусово", teacher:"Урусовские мастера", work:"Художественное валяние: панно из шерсти", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><rect x="110" y="60" width="180" height="90" rx="10" fill="#9aa7b5"/><path d="M140 110 q30 -30 60 0 q30 30 60 0" fill="none" stroke="#fff" stroke-width="6"/></svg>` },
+  { date:"22 марта 2026", isoDate:"2026-03-22", time:"13:30", craft:"ceramics", place:"Саранск", teacher:"Гончары Мордовии", work:"Гончарный круг: горшок своими руками", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><path d="M150 70 q50 -20 100 0 v80 q-50 20 -100 0 z" fill="#c07a4a"/><rect x="140" y="155" width="120" height="10" rx="5" fill="#8a5a36"/></svg>` },
+  { date:"29 марта 2026", isoDate:"2026-03-29", time:"12:00", craft:"matryoshka", place:"Теньгушево", teacher:"Теньгушевские мастера", work:"Семейная матрёшка: роспись набора", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="140" cy="110" rx="26" ry="40" fill="#b3122c"/><ellipse cx="200" cy="105" rx="30" ry="46" fill="#8a0d21"/><ellipse cx="262" cy="110" rx="26" ry="40" fill="#b3122c"/></svg>` },
+  { date:"5 апреля 2026", isoDate:"2026-04-05", time:"11:00", craft:"lapti", place:"Мордовия", teacher:"Мастера плетения", work:"Плетение из ивовой лозы: корзина", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M140 90 q60 -40 120 0 l-15 80 h-90 z" fill="#a9854a"/><path d="M140 90 q60 -25 120 0" fill="none" stroke="#6f552c" stroke-width="6"/></svg>` }
 ];
 
-/* Точки мастерских для карты */
 const places = [
   { key:"wood", name:"Подлесная Тавла", lat:54.145, lng:45.246, mode:"Автобус из Саранска (~1 ч)", how:"Автобусы от автовокзала Саранска в сторону Кочкурово, выходить на Подлесной Тавле. На машине — ~40 км по трассе Р-158." },
   { key:"matryoshka", name:"Теньгушево", lat:54.616, lng:42.833, mode:"Автомобиль / автобус (~2.5 ч)", how:"Из Саранска через Краснослободск и Темников. Автобусы с пересадкой, удобнее на машине." },
@@ -262,7 +236,6 @@ const places = [
   { key:"embroidery", name:"Саранск (центр)", lat:54.183, lng:45.174, mode:"Городской транспорт", how:"Мастерские в центре Саранска. Удобно доехать на троллейбусе/автобусе или пешком." }
 ];
 
-/* ============ ВКЛАДКИ ============ */
 function switchTab(tab){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.getElementById('panel-'+tab).classList.add('active');
@@ -273,7 +246,6 @@ function switchTab(tab){
 }
 document.querySelectorAll('.tab, .bottom-nav button').forEach(b=>b.addEventListener('click', ()=>switchTab(b.dataset.tab)));
 
-/* ============ РЕМЁСЛА ============ */
 const craftsGrid = document.getElementById('craftsGrid');
 Object.entries(craftsData).forEach(([key,c])=>{
   const d = document.createElement('div');
@@ -283,14 +255,16 @@ Object.entries(craftsData).forEach(([key,c])=>{
   craftsGrid.appendChild(d);
 });
 
-/* ============ АФИША ============ */
 const afishaList = document.getElementById('afishaList');
 afishaData.forEach(item=>{
   const c = craftsData[item.craft];
   const card = document.createElement('div');
   card.className='afisha-card';
   card.innerHTML = `
-    <div class="afisha-img">${item.svg}</div>
+    <div class="afisha-img">
+      ${item.svg}
+      <span class="badge-group">Групповой</span>
+    </div>
     <div class="afisha-body">
       <div class="afisha-date">${item.date}, ${item.time}</div>
       <div class="afisha-title">${c.title}</div>
@@ -299,27 +273,24 @@ afishaData.forEach(item=>{
     </div>`;
   card.querySelector('button').onclick = ()=>{
     document.getElementById('craftSelect').value = item.craft;
+    document.getElementById('date').value = item.isoDate;
+    document.getElementById('time').value = item.time;
     switchTab('booking');
   };
   afishaList.appendChild(card);
 });
 
-/* ============ КАРТА ============ */
 function initMap(){
   window._mapReady = true;
   const map = L.map('map').setView([54.3, 44.8], 7);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18,
-    attribution: '© OpenStreetMap'
-  }).addTo(map);
-
+  window._map = map;
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(map);
   places.forEach(p=>{
     L.marker([p.lat, p.lng]).addTo(map)
       .bindPopup(`<b>${p.name}</b><br>${craftsData[p.key].title}<br><a href="https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lng}#map=12/${p.lat}/${p.lng}" target="_blank">Открыть маршрут</a>`);
   });
 }
 
-/* Карточки «Как добраться» */
 const routeList = document.getElementById('routeList');
 places.forEach(p=>{
   const box = document.createElement('div');
@@ -337,7 +308,6 @@ places.forEach(p=>{
   routeList.appendChild(box);
 });
 
-/* ============ ФОРМА ============ */
 let count = 1;
 const countEl = document.getElementById('count');
 document.getElementById('plus').onclick = ()=>{ count = Math.min(10, count+1); countEl.textContent = count; };
@@ -345,7 +315,6 @@ document.getElementById('minus').onclick = ()=>{ count = Math.max(1, count-1); c
 
 const successBox = document.getElementById('successBox');
 const errorBox = document.getElementById('errorBox');
-
 function showMsg(el, html){ el.innerHTML = html; el.style.display='block'; }
 
 function loadBookings(){
@@ -355,7 +324,7 @@ function loadBookings(){
   if(!data.length){ list.innerHTML = '<li>Пока нет заявок.</li>'; return; }
   data.forEach(b=>{
     const li = document.createElement('li');
-    li.innerHTML = `<strong>${b.name}</strong> — ${b.craft}<br>Дата: ${b.date}, человек: ${b.people}<br>Контакт: ${b.contact}`;
+    li.innerHTML = `<strong>${b.name}</strong> — ${b.craft}<br>Дата: ${b.date}${b.time ? ', время: '+b.time : ''}, человек: ${b.people}<br>Контакт: ${b.contact}`;
     list.appendChild(li);
   });
 }
@@ -365,6 +334,7 @@ document.getElementById('clearBtn').onclick = ()=>{
   document.getElementById('name').value='';
   document.getElementById('contact').value='';
   document.getElementById('date').value='';
+  document.getElementById('time').value='';
   document.getElementById('comment').value='';
   count=1; countEl.textContent='1';
   successBox.style.display='none'; errorBox.style.display='none';
@@ -376,47 +346,10 @@ document.getElementById('bookBtn').onclick = async ()=>{
   const name = document.getElementById('name').value.trim();
   const contact = document.getElementById('contact').value.trim();
   const date = document.getElementById('date').value;
+  const time = document.getElementById('time').value;
   const comment = document.getElementById('comment').value.trim();
 
   if(!craftVal){ return showMsg(errorBox,'Пожалуйста, выберите ремесло.'); }
   if(!name){ return showMsg(errorBox,'Пожалуйста, укажите имя.'); }
   if(!contact){ return showMsg(errorBox,'Пожалуйста, укажите телефон или email.'); }
-  if(!date){ return showMsg(errorBox,'Пожалуйста, выберите дату.'); }
-
-  const booking = { craft: craftsData[craftVal].title, name, contact, date, people: count, comment };
-
-  /* Сохраняем локально всегда */
-  const data = JSON.parse(localStorage.getItem('craftBookings') || '[]');
-  data.push(booking);
-  localStorage.setItem('craftBookings', JSON.stringify(data));
-  loadBookings();
-
-  /* Реальная отправка: вставьте ваш endpoint Formspree ниже */
-  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/ВАШ_ID'; // <-- замените на свой
-  if(FORMSPREE_ENDPOINT.includes('ВАШ_ID')){
-    showMsg(successBox, `✅ Заявка сохранена на этом устройстве: <strong>${booking.craft}</strong> на ${date}, человек: ${count}.`);
-    showMsg(errorBox, 'Чтобы заявки приходили вам на почту, вставьте ваш Formspree endpoint в коде (см. комментарий).');
-    return;
-  }
-
-  try{
-    const res = await fetch(FORMSPREE_ENDPOINT, {
-      method:'POST',
-      headers:{'Content-Type':'application/json', 'Accept':'application/json'},
-      body: JSON.stringify(booking)
-    });
-    if(res.ok){
-      showMsg(successBox, `✅ Спасибо, <strong>${name}</strong>! Заявка на «${booking.craft}» (${date}, ${count} чел.) отправлена.`);
-      document.getElementById('clearBtn').click();
-    } else {
-      showMsg(errorBox, 'Не удалось отправить заявку. Попробуйте ещё раз.');
-    }
-  }catch(e){
-    showMsg(errorBox, 'Ошибка сети при отправке. Заявка сохранена локально.');
-  }
-};
-
-loadBookings();
-</script>
-</body>
-</html>
+  if(!
