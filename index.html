@@ -104,7 +104,7 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 
   <section class="panel" id="panel-afisha">
     <h1>Афиша групповых мастер-классов</h1>
-    <p class="lead">Это <strong>групповые занятия</strong>: вместе с вами в мастерской работают другие участники. В стоимость входят материалы, инструменты и помощь мастера. Нажмите «Записаться», чтобы выбрать мастер-класс.</p>
+    <p class="lead">Это <strong>групповые занятия</strong>: вместе с вами в мастерской работают другие участники. В стоимость входят материалы, инструменты и помощь мастера.</p>
     <div id="afishaFilterBar" style="display:none;margin-bottom:12px">
       <button class="btn-ghost" id="showAllBtn" style="margin-top:0">Показать все мастер-классы</button>
     </div>
@@ -124,9 +124,7 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
     <div class="card">
       <div class="field">
         <label>Мастер-класс *</label>
-        <select id="craftSelect">
-          <option value="">— Выберите мастер-класс —</option>
-        </select>
+        <select id="craftSelect"><option value="">— Выберите мастер-класс —</option></select>
       </div>
       <div class="field"><label>Ваше имя *</label><input type="text" id="name" placeholder="Анна Иванова"></div>
       <div class="field"><label>Телефон или email *</label><input type="text" id="contact" placeholder="Для связи"></div>
@@ -211,7 +209,6 @@ document.querySelectorAll('.tab, .bottom-nav button').forEach(b=>{
   b.addEventListener('click',()=>switchTab(b.dataset.tab));
 });
 
-let selectedCraft = null;
 const afishaList = document.getElementById('afishaList');
 const afishaFilterBar = document.getElementById('afishaFilterBar');
 
@@ -244,7 +241,6 @@ function renderAfisha(filter){
 }
 
 document.getElementById('showAllBtn').onclick = ()=>{
-  selectedCraft = null;
   document.querySelectorAll('.craft-card').forEach(x=>x.classList.remove('selected'));
   renderAfisha(null);
 };
@@ -255,10 +251,8 @@ Object.entries(craftsData).forEach(([key,c])=>{
   const min = prices.length ? Math.min(...prices) : 0;
   const d = document.createElement('div');
   d.className='craft-card';
-  d.dataset.craft = key;
   d.innerHTML = `<h3>${c.title}</h3><p>${c.place} — ${c.desc}<br><b>от ${min} ₽</b></p>`;
   d.onclick = ()=>{
-    selectedCraft = key;
     document.querySelectorAll('.craft-card').forEach(x=>x.classList.remove('selected'));
     d.classList.add('selected');
     renderAfisha(key);
@@ -357,8 +351,9 @@ document.getElementById('bookBtn').onclick = async ()=>{
   localStorage.setItem('craftBookings',JSON.stringify(data));
   loadBookings();
 
-  showMsg(successBox,`✅ Спасибо, <strong>${name}</strong>! Вы забронировали «${booking.craft}» на ${date}${time?', '+time:''}. Стоимость: <strong>${total}
-   craftSelect.value='';
+  showMsg(successBox,`✅ Спасибо, <strong>${name}</strong>! Вы забронировали «${booking.craft}» на ${date}${time?', '+time:''}. Стоимость: <strong>${total} ₽</strong>.`);
+
+  craftSelect.value='';
   document.getElementById('name').value='';
   document.getElementById('contact').value='';
   document.getElementById('date').value='';
@@ -368,6 +363,7 @@ document.getElementById('bookBtn').onclick = async ()=>{
   updateTotal();
 };
 
+renderAfisha(null);
 updateTotal();
 loadBookings();
 </script>
