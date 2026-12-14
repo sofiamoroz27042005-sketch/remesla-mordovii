@@ -352,4 +352,8 @@ document.getElementById('bookBtn').onclick = async ()=>{
   if(!craftVal){ return showMsg(errorBox,'Пожалуйста, выберите ремесло.'); }
   if(!name){ return showMsg(errorBox,'Пожалуйста, укажите имя.'); }
   if(!contact){ return showMsg(errorBox,'Пожалуйста, укажите телефон или email.'); }
-  if(!
+  if(!date){ return showMsg(errorBox,'Пожалуйста, выберите дату.'); }
+
+  const booking = { craft: craftsData[craftVal].title, name, contact, date, time, people: count, comment };
+
+  const data = JSON.parse(localStorage.getItem('craftBook
