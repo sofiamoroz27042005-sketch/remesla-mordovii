@@ -358,3 +358,18 @@ document.getElementById('bookBtn').onclick = async ()=>{
   loadBookings();
 
   showMsg(successBox,`✅ Спасибо, <strong>${name}</strong>! Вы забронировали «${booking.craft}» на ${date}${time?', '+time:''}. Стоимость: <strong>${total}
+   craftSelect.value='';
+  document.getElementById('name').value='';
+  document.getElementById('contact').value='';
+  document.getElementById('date').value='';
+  document.getElementById('time').value='';
+  document.getElementById('comment').value='';
+  count=1;countEl.textContent='1';
+  updateTotal();
+};
+
+updateTotal();
+loadBookings();
+</script>
+</body>
+</html>
