@@ -3,133 +3,344 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Запись на мастер-классы — Ремёсла Мордовии</title>
+  <title>Мордовия — Ремёсла и путешествия</title>
   <style>
     :root {
-      --red: #8b1e1e;
-      --gold: #d4af37;
-      --cream: #faf7f2;
-      --dark: #2b2b2b;
-      --light-border: #e0d6c8;
+      --red: #b3122c;
+      --dark-red: #8a0d21;
+      --text: #1f1f1f;
+      --muted: #6b6b6b;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --border: #e4e7eb;
     }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: var(--cream);
-      color: var(--dark);
       margin: 0;
-      line-height: 1.6;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
     }
-    header {
+    .app {
+      max-width: 430px;
+      margin: 0 auto;
+      background: #fff;
+      min-height: 100vh;
+      box-shadow: 0 0 30px rgba(0,0,0,0.08);
+      padding-bottom: 90px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      gap: 10px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
       background: var(--red);
       color: #fff;
-      text-align: center;
-      padding: 40px 20px;
-      border-bottom: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
     }
-    header h1 { margin: 0 0 10px; font-size: 2.2em; }
-    header p { margin: 0; opacity: 0.9; }
-    main {
-      max-width: 1000px;
-      margin: 30px auto;
-      padding: 0 20px;
-    }
-    section {
-      background: #fff;
-      border: 1px solid var(--light-border);
-      border-radius: 10px;
-      padding: 25px;
-      margin-bottom: 25px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-    h2 {
-      color: var(--red);
-      margin-top: 0;
-      border-bottom: 2px solid var(--gold);
-      padding-bottom: 8px;
-    }
-    label {
+    .logo-text strong {
       display: block;
+      font-size: 18px;
+      line-height: 1.1;
+    }
+    .logo-text span {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 16px;
+    }
+    .icon-btn .badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 16px;
+      padding: 8px 16px;
+      overflow-x: auto;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .nav-tabs a {
+      text-decoration: none;
+      color: inherit;
+      padding-bottom: 6px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-tabs a.active {
+      color: var(--text);
+      border-color: var(--red);
       font-weight: 600;
-      margin-top: 15px;
-      margin-bottom: 5px;
     }
-    select, input, textarea {
+    .ornament {
+      height: 22px;
+      background:
+        repeating-linear-gradient(90deg,
+          var(--red) 0 10px,
+          transparent 10px 16px),
+        repeating-linear-gradient(45deg,
+          transparent 0 6px,
+          #d67a8a 6px 8px);
+      background-size: 16px 22px, 12px 12px;
+      opacity: 0.75;
+      margin: 0 0 10px;
+    }
+    .hero {
+      padding: 18px 16px 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.15;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .search-card {
+      margin: 14px 16px;
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+    .field {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .field input, .field select {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 1em;
+      border: none;
+      outline: none;
+      font-size: 15px;
       font-family: inherit;
+      background: transparent;
     }
-    button {
-      margin-top: 20px;
+    .counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .counter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .counter button {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .btn-primary {
+      width: 100%;
       background: var(--red);
       color: #fff;
       border: none;
-      padding: 12px 25px;
-      border-radius: 6px;
-      font-size: 1em;
-      cursor: pointer;
-      transition: background 0.2s;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 4px;
     }
-    button:hover { background: #6e1616; }
-    .note {
-      font-size: 0.9em;
-      color: #666;
-      margin-top: 10px;
+    .section {
+      padding: 8px 16px 0;
+    }
+    .section h2 {
+      font-size: 18px;
+      margin: 14px 0 10px;
+    }
+    .craft-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .craft-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .craft-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+    .craft-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .afisha-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .afisha-card {
+      background: #fff8e7;
+      border: 1px solid #e7cf8a;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .afisha-card .date {
+      font-weight: 700;
+      color: var(--red);
+    }
+    .afisha-card .title {
+      font-weight: 600;
+      margin: 4px 0;
+    }
+    .afisha-card .meta {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.35;
+    }
+    .afisha-card button {
+      margin-top: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
     }
     .success {
       background: #e8f5e9;
       border-left: 4px solid #2e7d32;
-      padding: 15px;
-      border-radius: 6px;
-      margin-top: 20px;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 13px;
       display: none;
     }
     .bookings-list {
       list-style: none;
       padding: 0;
-      margin-top: 15px;
+      margin: 10px 0;
     }
     .bookings-list li {
-      background: #fdfaf5;
-      border: 1px solid var(--light-border);
-      border-radius: 6px;
-      padding: 10px 15px;
-      margin-bottom: 10px;
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
     }
-    .craft-info {
-      background: #fff8e7;
-      border-left: 4px solid var(--gold);
-      padding: 15px;
-      border-radius: 6px;
-      margin-top: 15px;
-      display: none;
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      font-size: 11px;
+      color: var(--muted);
     }
-    footer {
+    .bottom-nav div {
       text-align: center;
-      padding: 20px;
-      background: var(--dark);
-      color: #ddd;
-      margin-top: 30px;
+    }
+    .bottom-nav .active {
+      color: var(--red);
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Мастер-классы по ремёслам Мордовии</h1>
-    <p>Выберите ремесло и забронируйте место</p>
-  </header>
+<div class="app">
 
-  <main>
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-icon">М</div>
+      <div class="logo-text">
+        <strong>Мордовия</strong>
+        <span>РЕМЁСЛА</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="icon-btn">♥<span class="badge">2</span></div>
+      <div class="icon-btn">⏱</div>
+      <div class="icon-btn">👤</div>
+    </div>
+  </div>
 
-    <section>
-      <h2>Выберите ремесло</h2>
-      <label for="craftSelect">Какое ремесло вам интересно?</label>
+  <div class="nav-tabs">
+    <a href="#crafts" class="active">Ремёсла</a>
+    <a href="#afisha">Афиша</a>
+    <a href="#booking">Запись</a>
+  </div>
+
+  <div class="ornament"></div>
+
+  <div class="hero">
+    <h1>Планируйте путешествие по ремёслам Мордовии</h1>
+    <p>Выберите ремесло, посмотрите афишу и забронируйте место на мастер-класс</p>
+  </div>
+
+  <div class="search-card" id="booking">
+    <div class="field">
+      <label>Ремесло</label>
       <select id="craftSelect">
-        <option value="">— Выберите из списка —</option>
+        <option value="">— Выберите ремесло —</option>
         <option value="wood">Резьба по дереву (Подлесная Тавла)</option>
         <option value="matryoshka">Роспись матрёшек (Теньгушево)</option>
         <option value="valenki">Валяние валенок (Урусово)</option>
@@ -137,150 +348,162 @@
         <option value="ceramics">Художественная керамика</option>
         <option value="embroidery">Мордовская вышивка и ткачество</option>
       </select>
-      <div id="craftInfo" class="craft-info"></div>
-    </section>
+    </div>
 
-    <section>
-      <h2>Забронировать место</h2>
-      <form id="bookingForm">
-        <label for="name">Ваше имя *</label>
-        <input type="text" id="name" required placeholder="Например, Анна Иванова">
+    <div class="field">
+      <label>Дата мастер-класса</label>
+      <input type="date" id="date">
+    </div>
 
-        <label for="phone">Телефон или email *</label>
-        <input type="text" id="phone" required placeholder="Для связи с вами">
+    <div class="field">
+      <label>Путешественники</label>
+      <div class="counter-row">
+        <div class="counter">
+          <button type="button" id="minus">−</button>
+          <span id="count">1</span>
+          <button type="button" id="plus">+</button>
+        </div>
+        <span style="font-size:12px;color:#6b6b6b">чел.</span>
+      </div>
+    </div>
 
-        <label for="date">Дата мастер-класса *</label>
-        <input type="date" id="date" required>
+    <button class="btn-primary" id="bookBtn">Забронировать место</button>
+    <div class="success" id="successBox"></div>
+  </div>
 
-        <label for="people">Количество человек</label>
-        <select id="people">
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
-        </select>
+  <div class="section" id="crafts">
+    <h2>Основные ремёсла</h2>
+    <div class="craft-grid">
+      <div class="craft-card">
+        <h3>Резьба по дереву</h3>
+        <p>Подлесная Тавла, союз «Эрмезь»</p>
+      </div>
+      <div class="craft-card">
+        <h3>Матрёшки</h3>
+        <p>Теньгушево, роспись и резьба</p>
+      </div>
+      <div class="craft-card">
+        <h3>Валяние валенок</h3>
+        <p>Урусово, традиционный промысел</p>
+      </div>
+      <div class="craft-card">
+        <h3>Лапти и лоза</h3>
+        <p>Косое плетение, мордовские узоры</p>
+      </div>
+    </div>
+  </div>
 
-        <label for="comment">Пожелания (необязательно)</label>
-        <textarea id="comment" rows="3" placeholder="Например, удобное время"></textarea>
+  <div class="section" id="afisha">
+    <h2>Афиша мастер-классов</h2>
+    <div id="afishaList" class="afisha-list"></div>
+  </div>
 
-        <button type="submit">Забронировать</button>
-      </form>
-      <div id="successBox" class="success"></div>
-    </section>
+  <div class="section">
+    <h2>Ваши заявки</h2>
+    <ul id="bookingsList" class="bookings-list"></ul>
+  </div>
 
-    <section>
-      <h2>Ваши заявки</h2>
-      <p class="note">Здесь отображаются бронирования, сделанные на этом устройстве.</p>
-      <ul id="bookingsList" class="bookings-list"></ul>
-    </section>
+  <div class="bottom-nav">
+    <div class="active">Главная</div>
+    <div>Афиша</div>
+    <div>Запись</div>
+    <div>Профиль</div>
+  </div>
 
-  </main>
+</div>
 
-  <footer>
-    <p>© 2026 Ремёсла Мордовии — учебный проект</p>
-  </footer>
+<script>
+  const craftsData = {
+    wood: { title: "Резьба по дереву", place: "Подлесная Тавла" },
+    matryoshka: { title: "Роспись матрёшек", place: "Теньгушево" },
+    valenki: { title: "Валяние валенок", place: "Урусово" },
+    lapti: { title: "Плетение лаптей и лозы", place: "Мордовия" },
+    ceramics: { title: "Художественная керамика", place: "Саранск" },
+    embroidery: { title: "Мордовская вышивка и ткачество", place: "Саранск" }
+  };
 
-  <script>
-    const craftsData = {
-      wood: {
-        title: "Резьба по дереву",
-        desc: "Село Подлесная Тавла — известный центр резьбы по дереву. На мастер-классе вы познакомитесь с традиционной техникой и попробуете вырезать простой узор.",
-        master: "Мастера Союза «Эрмезь»"
-      },
-      matryoshka: {
-        title: "Роспись матрёшек",
-        desc: "Село Теньгушево славится изготовлением и росписью деревянных матрёшек. Вы распишете свою матрёшку под руководством мастера.",
-        master: "Теньгушевские мастера"
-      },
-      valenki: {
-        title: "Валяние валенок",
-        desc: "Село Урусово — центр валяльного промысла. Узнаете, как из шерсти получаются тёплые валенки, и попробуете валяние.",
-        master: "Урусовские мастера"
-      },
-      lapti: {
-        title: "Плетение лаптей и лозы",
-        desc: "Мордовские лапти отличаются косым плетением и характерными узорами. Научитесь основам плетения из лозы и лыка.",
-        master: "Мастера декоративно-прикладного искусства"
-      },
-      ceramics: {
-        title: "Художественная керамика",
-        desc: "Гончарное дело — древнее ремесло. Вы поработаете с глиной и создадите изделие с традиционным мордовским орнаментом.",
-        master: "Гончары Мордовии"
-      },
-      embroidery: {
-        title: "Мордовская вышивка и ткачество",
-        desc: "Познакомитесь с национальным орнаментом и освоите базовые приёмы вышивки или ткачества.",
-        master: "Мастера народной вышивки"
-      }
-    };
+  const afishaData = [
+    { date: "20 января 2026", time: "11:00", craft: "wood", place: "Подлесная Тавла", teacher: "Союз «Эрмезь»" },
+    { date: "25 января 2026", time: "14:00", craft: "matryoshka", place: "Теньгушево", teacher: "Теньгушевские мастера" },
+    { date: "1 февраля 2026", time: "12:00", craft: "valenki", place: "Урусово", teacher: "Урусовские мастера" },
+    { date: "8 февраля 2026", time: "15:00", craft: "embroidery", place: "Саранск", teacher: "Мастера вышивки" }
+  ];
 
-    const craftSelect = document.getElementById('craftSelect');
-    const craftInfo = document.getElementById('craftInfo');
-    const bookingForm = document.getElementById('bookingForm');
-    const successBox = document.getElementById('successBox');
-    const bookingsList = document.getElementById('bookingsList');
+  const craftSelect = document.getElementById('craftSelect');
+  const dateInput = document.getElementById('date');
+  const countEl = document.getElementById('count');
+  const successBox = document.getElementById('successBox');
+  const afishaList = document.getElementById('afishaList');
+  const bookingsList = document.getElementById('bookingsList');
 
-    craftSelect.addEventListener('change', () => {
-      const val = craftSelect.value;
-      if (!val) {
-        craftInfo.style.display = 'none';
-        return;
-      }
-      const c = craftsData[val];
-      craftInfo.innerHTML = `<strong>${c.title}</strong><br>${c.desc}<br><em>Мастер: ${c.master}</em>`;
-      craftInfo.style.display = 'block';
-    });
+  let count = 1;
+  document.getElementById('plus').onclick = () => { count = Math.min(10, count + 1); countEl.textContent = count; };
+  document.getElementById('minus').onclick = () => { count = Math.max(1, count - 1); countEl.textContent = count; };
 
-    function loadBookings() {
-      const data = JSON.parse(localStorage.getItem('craftBookings') || '[]');
-      bookingsList.innerHTML = '';
-      if (data.length === 0) {
-        bookingsList.innerHTML = '<li>Пока нет заявок.</li>';
-        return;
-      }
-      data.forEach(b => {
-        const li = document.createElement('li');
-        li.innerHTML = `<strong>${b.name}</strong> — ${b.craft}<br>Дата: ${b.date}, человек: ${b.people}<br>Контакт: ${b.phone}`;
-        bookingsList.appendChild(li);
+  function loadAfisha() {
+    afishaList.innerHTML = '';
+    afishaData.forEach(item => {
+      const c = craftsData[item.craft];
+      const card = document.createElement('div');
+      card.className = 'afisha-card';
+      card.innerHTML = `
+        <div class="date">${item.date}, ${item.time}</div>
+        <div class="title">${c.title}</div>
+        <div class="meta">Место: ${item.place}<br>Мастер: ${item.teacher}</div>
+        <button class="btn-primary" type="button">Выбрать и записаться</button>
+      `;
+      card.querySelector('button').addEventListener('click', () => {
+        craftSelect.value = item.craft;
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
       });
+      afishaList.appendChild(card);
+    });
+  }
+
+  function loadBookings() {
+    const data = JSON.parse(localStorage.getItem('craftBookings') || '[]');
+    bookingsList.innerHTML = '';
+    if (!data.length) {
+      bookingsList.innerHTML = '<li>Пока нет заявок.</li>';
+      return;
+    }
+    data.forEach(b => {
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${b.name || 'Гость'}</strong> — ${b.craft}<br>Дата: ${b.date || 'не указана'}, человек: ${b.people}`;
+      bookingsList.appendChild(li);
+    });
+  }
+
+  document.getElementById('bookBtn').onclick = () => {
+    const craftVal = craftSelect.value;
+    if (!craftVal) {
+      alert('Пожалуйста, выберите ремесло.');
+      return;
+    }
+    const date = dateInput.value;
+    if (!date) {
+      alert('Пожалуйста, выберите дату.');
+      return;
     }
 
-    bookingForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const craftVal = craftSelect.value;
-      if (!craftVal) {
-        alert('Пожалуйста, сначала выберите ремесло.');
-        return;
-      }
-      const name = document.getElementById('name').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const date = document.getElementById('date').value;
-      const people = document.getElementById('people').value;
-      const comment = document.getElementById('comment').value.trim();
+    const booking = {
+      craft: craftsData[craftVal].title,
+      date,
+      people: count
+    };
 
-      const booking = {
-        name,
-        phone,
-        date,
-        people,
-        comment,
-        craft: craftsData[craftVal].title
-      };
+    const data = JSON.parse(localStorage.getItem('craftBookings') || '[]');
+    data.push(booking);
+    localStorage.setItem('craftBookings', JSON.stringify(data));
 
-      const data = JSON.parse(localStorage.getItem('craftBookings') || '[]');
-      data.push(booking);
-      localStorage.setItem('craftBookings', JSON.stringify(data));
-
-      successBox.style.display = 'block';
-      successBox.innerHTML = `✅ Спасибо, <strong>${name}</strong>! Вы забронировали место на мастер-класс «<strong>${booking.craft}</strong>» на ${date}. Мы свяжемся с вами по контакту: ${phone}.`;
-
-      bookingForm.reset();
-      craftInfo.style.display = 'none';
-      loadBookings();
-    });
-
+    successBox.style.display = 'block';
+    successBox.innerHTML = `✅ Вы забронировали место на «<strong>${booking.craft}</strong>» на ${date}. Количество человек: ${count}.`;
     loadBookings();
-  </script>
+  };
+
+  loadAfisha();
+  loadBookings();
+</script>
+
 </body>
 </html>
