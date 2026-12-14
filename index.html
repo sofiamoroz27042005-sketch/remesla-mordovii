@@ -356,4 +356,22 @@ document.getElementById('bookBtn').onclick = async ()=>{
 
   const booking = { craft: craftsData[craftVal].title, name, contact, date, time, people: count, comment };
 
-  const data = JSON.parse(localStorage.getItem('craftBook
+  const data = JSON.parse(localStorage.getItem('craftBookings')||'[]');
+  data.push(booking);
+  localStorage.setItem('craftBookings',JSON.stringify(data));
+  loadBookings();
+
+  showMsg(successBox,`✅ Спасибо, <strong>${name}</strong>! Вы забронировали «${booking.craft}» на ${date}${time?', '+time:''}.`);
+  document.getElementById('craftSelect').value='';
+  document.getElementById('name').value='';
+  document.getElementById('contact').value='';
+  document.getElementById('date').value='';
+  document.getElementById('time').value='';
+  document.getElementById('comment').value='';
+  count=1;countEl.textContent='1';
+};
+
+loadBookings();
+</script>
+</body>
+</html>
