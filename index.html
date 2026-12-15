@@ -17,7 +17,7 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color
 /* очень приглушённый фон на всех вкладках */
 .app::before{
   content:"";position:absolute;inset:0;
-  background-image:url('мордовия на фоне.jpg');
+  background-image:url('мордова.jpg');
   background-size:cover;background-position:center;
   opacity:.08;pointer-events:none;z-index:0;
 }
@@ -31,10 +31,10 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color
 }
 .logo-icon img{width:100%;height:100%;object-fit:cover;display:block}
 .logo-text{position:relative}
-/* картинка «мордова» сверху за названием */
+/* картинка «мордовия на фон» сверху за названием */
 .logo-text::before{
   content:"";position:absolute;left:-6px;top:-16px;width:120px;height:60px;
-  background-image:url('мордова.jpg');background-size:contain;background-repeat:no-repeat;
+  background-image:url('мордовия на фоне.jpg');background-size:contain;background-repeat:no-repeat;
   opacity:.18;z-index:-1;pointer-events:none;
 }
 .logo-text strong{display:block;font-size:18px;line-height:1.1}
