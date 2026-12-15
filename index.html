@@ -97,7 +97,7 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 
   <section class="panel active" id="panel-crafts">
     <h1>Планируйте путешествие по ремёслам Мордовии</h1>
-    <p class="lead">Это <strong>индивидуальные занятия</strong>: Выберите ремесло и забронируйте место на мастер-класс на удобное для вас дату и время.</p>
+    <p class="lead">Это <strong>групповые занятия</strong>: выберите ремесло и забронируйте место на мастер-класс на удобное для вас время.</p>
     <h2>Основные ремёсла</h2>
     <div class="grid2" id="craftsGrid"></div>
   </section>
@@ -155,6 +155,22 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
     <button data-tab="map"><span class="ico">🗺️</span>Карта</button>
     <button data-tab="booking"><span class="ico">✍️</span>Запись</button>
   </div>
+</div>
+
+<!-- Чат-помощник -->
+<div id="chatWidget" style="position:fixed;bottom:80px;right:16px;z-index:9999;font-family:'Segoe UI',Arial,sans-serif;">
+  <div id="chatWindow" style="display:none;width:300px;max-width:calc(100vw - 32px);height:400px;background:#fff;border:1px solid #e4e7eb;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15);overflow:hidden;flex-direction:column;">
+    <div style="background:#b3122c;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+      <div><strong>Помощник по ремёслам</strong><br><small>Задайте вопрос</small></div>
+      <button id="chatClose" style="background:transparent;border:none;color:#fff;font-size:20px;cursor:pointer;">×</button>
+    </div>
+    <div id="chatMessages" style="flex:1;overflow-y:auto;padding:10px;font-size:13px;background:#fafbfc;"></div>
+    <div style="padding:8px;border-top:1px solid #e4e7eb;display:flex;gap:6px;">
+      <input id="chatInput" type="text" placeholder="Например: сколько стоит резьба?" style="flex:1;border:1px solid #e4e7eb;border-radius:8px;padding:8px;font-size:13px;">
+      <button id="chatSend" style="background:#b3122c;color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;">→</button>
+    </div>
+  </div>
+  <button id="chatOpen" style="width:56px;height:56px;border-radius:50%;background:#b3122c;color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);">💬</button>
 </div>
 
 <script>
@@ -323,64 +339,58 @@ document.getElementById('clearBtn').onclick = ()=>{
   document.getElementById('contact').value='';
   document.getElementById('date').value='';
   document.getElementById('time').value='';
-  document.getElementById('comment').value='';
-  count=1;countEl.textContent='1';
+  document.getElementById('comment').value='
+    document.getElementById('clearBtn').onclick = ()=>{
+    craftSelect.value='';
+    document.getElementById('name').value='';
+    document.getElementById('contact').value='';
+    document.getElementById('date').value='';
+    document.getElementById('time').value='';
+    document.getElementById('comment').value='';
+    count=1;countEl.textContent='1';
+    updateTotal();
+    successBox.style.display='none';errorBox.style.display='none';
+  };
+
+  document.getElementById('bookBtn').onclick = async ()=>{
+    successBox.style.display='none';errorBox.style.display='none';
+    const val = craftSelect.value;
+    const mk = afishaData.find(a=>a.id===val);
+    const name = document.getElementById('name').value.trim();
+    const contact = document.getElementById('contact').value.trim();
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+    const comment = document.getElementById('comment').value.trim();
+
+    if(!mk){return showMsg(errorBox,'Пожалуйста, выберите мастер-класс.');}
+    if(!name){return showMsg(errorBox,'Пожалуйста, укажите имя.');}
+    if(!contact){return showMsg(errorBox,'Пожалуйста, укажите телефон или email.');}
+    if(!date){return showMsg(errorBox,'Пожалуйста, выберите дату.');}
+
+    const total = mk.price * count;
+    const booking = {craft:craftsData[mk.craft].title + ' — ' + mk.work, name, contact, date, time, people:count, total, comment};
+    const data = JSON.parse(localStorage.getItem('craftBookings')||'[]');
+    data.push(booking);
+    localStorage.setItem('craftBookings',JSON.stringify(data));
+    loadBookings();
+
+    showMsg(successBox,`✅ Спасибо, <strong>${name}</strong>! Вы забронировали «${booking.craft}» на ${date}${time?', '+time:''}. Стоимость: <strong>${total} ₽</strong>.`);
+
+    craftSelect.value='';
+    document.getElementById('name').value='';
+    document.getElementById('contact').value='';
+    document.getElementById('date').value='';
+    document.getElementById('time').value='';
+    document.getElementById('comment').value='';
+    count=1;countEl.textContent='1';
+    updateTotal();
+  };
+
+  // Запуск при загрузке
+  renderAfisha(null);
   updateTotal();
-  successBox.style.display='none';errorBox.style.display='none';
-};
-
-document.getElementById('bookBtn').onclick = async ()=>{
-  successBox.style.display='none';errorBox.style.display='none';
-  const val = craftSelect.value;
-  const mk = afishaData.find(a=>a.id===val);
-  const name = document.getElementById('name').value.trim();
-  const contact = document.getElementById('contact').value.trim();
-  const date = document.getElementById('date').value;
-  const time = document.getElementById('time').value;
-  const comment = document.getElementById('comment').value.trim();
-
-  if(!mk){return showMsg(errorBox,'Пожалуйста, выберите мастер-класс.');}
-  if(!name){return showMsg(errorBox,'Пожалуйста, укажите имя.');}
-  if(!contact){return showMsg(errorBox,'Пожалуйста, укажите телефон или email.');}
-  if(!date){return showMsg(errorBox,'Пожалуйста, выберите дату.');}
-
-  const total = mk.price * count;
-  const booking = {craft:craftsData[mk.craft].title + ' — ' + mk.work, name, contact, date, time, people:count, total, comment};
-  const data = JSON.parse(localStorage.getItem('craftBookings')||'[]');
-  data.push(booking);
-  localStorage.setItem('craftBookings',JSON.stringify(data));
   loadBookings();
-
-  showMsg(successBox,`✅ Спасибо, <strong>${name}</strong>! Вы забронировали «${booking.craft}» на ${date}${time?', '+time:''}. Стоимость: <strong>${total} ₽</strong>.`);
-
-  craftSelect.value='';
-  document.getElementById('name').value='';
-  document.getElementById('contact').value='';
-  document.getElementById('date').value='';
-  document.getElementById('time').value='';
-  document.getElementById('comment').value='';
-  count=1;countEl.textContent='1';
-  updateTotal();
-};
-
-renderAfisha(null);
-updateTotal();
-loadBookings();
-<!-- Чат-помощник по ремёслам Мордовии -->
-<div id="chatWidget" style="position:fixed;bottom:80px;right:16px;z-index:9999;font-family:'Segoe UI',Arial,sans-serif;">
-  <div id="chatWindow" style="display:none;width:300px;max-width:calc(100vw - 32px);height:400px;background:#fff;border:1px solid #e4e7eb;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15);overflow:hidden;display:flex;flex-direction:column;">
-    <div style="background:#b3122c;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
-      <div><strong>Помощник по ремёслам</strong><br><small>Задайте вопрос</small></div>
-      <button id="chatClose" style="background:transparent;border:none;color:#fff;font-size:20px;cursor:pointer;">×</button>
-    </div>
-    <div id="chatMessages" style="flex:1;overflow-y:auto;padding:10px;font-size:13px;background:#fafbfc;"></div>
-    <div style="padding:8px;border-top:1px solid #e4e7eb;display:flex;gap:6px;">
-      <input id="chatInput" type="text" placeholder="Например: сколько стоит резьба?" style="flex:1;border:1px solid #e4e7eb;border-radius:8px;padding:8px;font-size:13px;">
-      <button id="chatSend" style="background:#b3122c;color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;">→</button>
-    </div>
-  </div>
-  <button id="chatOpen" style="width:56px;height:56px;border-radius:50%;background:#b3122c;color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);">💬</button>
-</div>
+</script>
 
 <script>
 (function(){
@@ -414,12 +424,9 @@ loadBookings();
   function findAnswer(question){
     const q = question.toLowerCase().trim();
     const text = getPageText();
-
-    // Ключевые слова для поиска
     const keywords = q.split(/\s+/).filter(w => w.length > 2);
     if (!keywords.length) return 'Пожалуйста, задайте вопрос подробнее.';
 
-    // Ищем предложения, где встречается большинство ключевых слов
     const sentences = text.split(/[.!?\n]+/).map(s => s.trim()).filter(s => s.length > 10);
     let best = null, bestScore = 0;
 
