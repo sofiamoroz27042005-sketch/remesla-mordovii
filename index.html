@@ -10,18 +10,52 @@
 :root{--red:#b3122c;--dark-red:#8a0d21;--gold:#d4af37;--bg:#f4f6f8;--text:#1f1f1f;--muted:#6b6b6b;--border:#e4e7eb;--shadow:0 8px 24px rgba(0,0,0,.08)}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-.app{max-width:430px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,.08);padding-bottom:92px;position:relative}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:10px}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-icon{width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.app{
+  max-width:430px;margin:0 auto;background:#fff;min-height:100vh;
+  box-shadow:0 0 40px rgba(0,0,0,.08);padding-bottom:92px;position:relative;overflow:hidden;
+}
+/* очень приглушённый фон на всех вкладках */
+.app::before{
+  content:"";position:absolute;inset:0;
+  background-image:url('мордовия на фоне.jpg');
+  background-size:cover;background-position:center;
+  opacity:.08;pointer-events:none;z-index:0;
+}
+.topbar,.tabs,.ornament,.panel,.bottom-nav{position:relative;z-index:1}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:10px;background:#fff}
+.logo{display:flex;align-items:center;gap:10px;position:relative}
+.logo-icon{
+  width:42px;height:42px;border-radius:12px;overflow:hidden;flex:0 0 42px;
+  background:#fff;display:flex;align-items:center;justify-content:center;
+}
+.logo-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-text{position:relative}
+/* картинка «мордова» сверху за названием */
+.logo-text::before{
+  content:"";position:absolute;left:-6px;top:-16px;width:120px;height:60px;
+  background-image:url('мордова.jpg');background-size:contain;background-repeat:no-repeat;
+  opacity:.18;z-index:-1;pointer-events:none;
+}
 .logo-text strong{display:block;font-size:18px;line-height:1.1}
 .logo-text span{font-size:11px;letter-spacing:1.5px;color:var(--muted)}
 .top-actions{display:flex;gap:8px}
 .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
-.tabs{display:flex;gap:6px;padding:0 12px;border-bottom:1px solid var(--border);overflow-x:auto}
+
+.tabs{display:flex;gap:6px;padding:0 12px;border-bottom:1px solid var(--border);overflow-x:auto;background:#fff}
 .tab{flex:1;min-width:78px;text-align:center;padding:12px 8px;border:none;background:transparent;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;font-family:inherit;white-space:nowrap}
 .tab.active{color:var(--text);font-weight:700;border-bottom-color:var(--red)}
-.ornament{height:16px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 14px);opacity:.7}
+
+/* Орнамент из вашей картинки */
+.ornament{
+  height:24px;
+  background-image:url('орнамент мордовия.jpg');
+  background-size:auto 100%;
+  background-repeat:repeat-x;
+  background-position:left center;
+  opacity:.9;
+}
+
 .panel{display:none;padding:16px}
 .panel.active{display:block}
 h1{font-size:26px;line-height:1.15;margin:0 0 8px}
@@ -73,7 +107,7 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 <div class="app">
   <div class="topbar">
     <div class="logo">
-      <div class="logo-icon">М</div>
+      <div class="logo-icon"><img src="мордовия герб.jpg" alt="Герб Мордовии"></div>
       <div class="logo-text"><strong>Мордовия</strong><span>РЕМЁСЛА</span></div>
     </div>
     <div class="top-actions">
@@ -210,7 +244,7 @@ const worksData = [
    can:"На занятии вы распишете свою матрёшку или целый семейный набор.",
    images:["роспись 1.jpg","поспись 2.jpg"]},
   {craft:"valenki", title:"Валяние валенок",
-  history:"Урусово — старинный центр валяльного промысла. Валенки валяют из овечьей шерсти вручную.",
+   history:"Урусово — старинный центр валяльного промысла. Валенки валяют из овечьей шерсти вручную.",
    can:"Можно свалять валенки, панно или игрушку из шерсти.",
    images:["валяние 1.jpg","валяние 2.jpg"]},
   {craft:"lapti", title:"Плетение из лозы и лаптей",
@@ -264,7 +298,8 @@ const faqData = [
   {q:"Как доехать до Подлесной Тавлы?",a:"Автобусы из Саранска в сторону Кочкурово или на машине по Р-158."},
   {q:"Как доехать до Теньгушева?",a:"Из Саранска через Краснослободск и Темников, лучше на машине."},
   {q:"Как доехать до Урусова?",a:"Из Саранска через Ардатов, на машине около 2 часов."},
-  {q:"Можно индивидуально?",a:"Да, по договорённости с мастером."},
+  {q:"Можно индивидуально?",a:"Да, по договорённости с мастером."
+ {q:"Можно индивидуально?",a:"Да, по договорённости с мастером."},
   {q:"Минимальный возраст?",a:"6 лет для большинства мастер-классов."},
   {q:"Нужна ли предоплата?",a:"Уточняйте в мастерской."},
   {q:"Можно перенести запись?",a:"Да, если предупредить заранее."},
@@ -275,7 +310,7 @@ const faqData = [
   {q:"Для школьной группы?",a:"Да, принимаем школьные группы."},
   {q:"Можно семьёй?",a:"Да, семейные группы приветствуются."},
   {q:"Сколько стоит для ребёнка?",a:"Уточняйте в мастерской."},
-    {q:"Есть в будни?",a:"Да, по договорённости с мастером."},
+  {q:"Есть в будни?",a:"Да, по договорённости с мастером."},
   {q:"Можно купить сувенир?",a:"Да, у мастеров есть готовые изделия."},
   {q:"Как связаться с мастером?",a:"Через контакты мастерской на вкладке «Запись»."},
   {q:"Что если опоздаю?",a:"Предупредите мастерскую по телефону."},
