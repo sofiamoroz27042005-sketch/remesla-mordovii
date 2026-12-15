@@ -407,14 +407,14 @@ const faqData = [
 const faqList = document.getElementById('faqList');
 if(faqList){
   faqData.forEach(item=>{
-    const div = document.createElement('div');
-    div.className = 'faq-item';
-    div.innerHTML = `<div class="faq-q">${item.q}</div><div class="faq-a">${item.a}</div>`;
-    faqList.appendChild(div);
-  });
-}
+      const div = document.createElement('div');
+      div.className = 'faq-item';
+      div.innerHTML = `<div class="faq-q">${item.q}</div><div class="faq-a">${item.a}</div>`;
+      faqList.appendChild(div);
+    });
+  }
 
-renderAfisha(null);
+  renderAfisha(null);
 </script>
 
 <script>
@@ -425,6 +425,18 @@ renderAfisha(null);
   const chatMessages = document.getElementById('chatMessages');
   const chatInput = document.getElementById('chatInput');
   const chatSend = document.getElementById('chatSend');
+
+  const stopWords = new Set(['как','что','где','это','для','или','при','про','мне','меня','если','можно','ли','на','по','из','до','от','у','в','с','а','и','не','то','же','бы','вы','мы','они','он','она']);
+
+  const synonyms = {
+    'ребен':'дет','дети':'дет','дет':'дет','школьник':'дет','детск':'дет',
+    'цена':'стоим','стоимост':'стоим','стоит':'стоим','стоят':'стоим','почем':'стоим',
+    'доехать':'добрат','добраться':'добрат','проезд':'добрат','транспорт':'добрат','ехать':'добрат','доехат':'добрат',
+    'запис':'брон','забронир':'брон','бронир':'брон',
+    'длит':'время','длительность':'время',
+    'мастеркласс':'мастер-класс','мк':'мастер-класс',
+    'выбрать':'выбор','какое':'выбор','какой':'выбор','лучше':'выбор'
+  };
 
   function addMsg(text, isUser){
     const div = document.createElement('div');
@@ -446,25 +458,67 @@ renderAfisha(null);
     return app ? app.innerText.toLowerCase() : document.body.innerText.toLowerCase();
   }
 
+  function normalize(word){
+    word = word.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9\-]/gi,'');
+    word = word.replace(/(ами|ями|ого|его|ому|ему|ыми|ими|иями|иях|ах|ях|ов|ев|ей|ой|ый|ий|ая|яя|ое|ее|ую|юю|ом|ем|ам|ям|ы|и|а|я|о|е|у|ю|ь|ъ)$/,'');
+    return word;
+  }
+
+  function tokenize(text){
+    return text.toLowerCase().replace(/ё/g,'е').split(/[^а-яa-z0-9\-]+/).map(normalize).filter(w=>w.length>1 && !stopWords.has(w));
+  }
+
+  function expand(words){
+    const set = new Set(words);
+    words.forEach(w=>{
+      Object.keys(synonyms).forEach(k=>{
+        if(w.startsWith(k)) synonyms[k].split(',').forEach(s=>set.add(normalize(s)));
+      });
+    });
+    return [...set];
+  }
+
   function findAnswer(question){
-    const q = question.toLowerCase().trim();
-    const text = getPageText();
-    const keywords = q.split(/\s+/).filter(w => w.length > 2);
-    if (!keywords.length) return 'Пожалуйста, задайте вопрос подробнее.';
+    const qNorm = question.toLowerCase().replace(/ё/g,'е').trim();
+    if(!qNorm) return 'Пожалуйста, задайте вопрос подробнее.';
 
-    const sentences = text.split(/[.!?\n]+/).map(s => s.trim()).filter(s => s.length > 10);
+    if(typeof faqData !== 'undefined' && Array.isArray(faqData)){
+      let bestFaq = null, bestFaqScore = 0;
+      faqData.forEach(item=>{
+        const fq = item.q.toLowerCase().replace(/ё/g,'е');
+        if(qNorm.includes(fq) || fq.includes(qNorm)){ bestFaq = item; bestFaqScore = 999; return; }
+        const qw = new Set(tokenize(qNorm));
+        const fw = tokenize(fq);
+        let match = 0;
+        fw.forEach(w=>{ if(qw.has(w) || [...qw].some(x=>x.startsWith(w)||w.startsWith(x))) match++; });
+        const score = match / Math.max(fw.length, 1);
+        if(score > bestFaqScore && match >= 2){ bestFaqScore = score; bestFaq = item; }
+      });
+      if(bestFaq && bestFaqScore >= 0.5) return bestFaq.a;
+    }
+
+    const pageText = getPageText();
+    const words = expand(tokenize(qNorm));
+    if(!words.length) return 'Уточните, пожалуйста, вопрос — например: «сколько стоит резьба», «можно ли с детьми», «как добраться».';
+
+    const sentences = pageText.split(/[.!?\n]+/).map(s=>s.trim()).filter(s=>s.length>15);
     let best = null, bestScore = 0;
-
-    sentences.forEach(s => {
+    sentences.forEach(s=>{
+      const sNorm = s.toLowerCase().replace(/ё/g,'е');
+      const sWords = tokenize(sNorm);
       let score = 0;
-      keywords.forEach(k => { if (s.includes(k)) score++; });
-      if (score > bestScore) { bestScore = score; best = s; }
+      words.forEach(w=>{
+        if(sWords.some(sw=>sw.startsWith(w) || w.startsWith(sw))) score += 1.5;
+        else if(sNorm.includes(w)) score += 1;
+      });
+      if(score > bestScore){ bestScore = score; best = s; }
     });
 
-    if (best && bestScore >= 1) {
-      return best.charAt(0).toUpperCase() + best.slice(1) + '.';
+    if(best && bestScore >= 2){
+      return best.charAt(0).toUpperCase() + best.slice(1) + (best.endsWith('.')?'':'.');
     }
-    return 'Я не нашёл ответ на этот вопрос. Попробуйте спросить о ремёслах, мастер-классах, стоимости или проезде.';
+
+    return 'Я пока не понял вопрос. Попробуйте спросить так: «сколько стоит керамика», «можно ли с детьми», «как добраться до Теньгушева», «какое ремесло выбрать», «когда мастер-класс по резьбе».';
   }
 
   chatOpen.onclick = () => { chatWindow.style.display = 'flex'; chatOpen.style.display = 'none'; };
