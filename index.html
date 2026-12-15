@@ -17,7 +17,7 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color
 .logo-text strong{display:block;font-size:18px;line-height:1.1}
 .logo-text span{font-size:11px;letter-spacing:1.5px;color:var(--muted)}
 .top-actions{display:flex;gap:8px}
-.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;cursor:pointer}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
 .tabs{display:flex;gap:6px;padding:0 12px;border-bottom:1px solid var(--border);overflow-x:auto}
 .tab{flex:1;min-width:78px;text-align:center;padding:12px 8px;border:none;background:transparent;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;font-family:inherit}
 .tab.active{color:var(--text);font-weight:700;border-bottom-color:var(--red)}
@@ -28,9 +28,9 @@ h1{font-size:26px;line-height:1.15;margin:0 0 8px}
 h2{font-size:18px;margin:18px 0 10px}
 p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.craft-card{border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff;cursor:pointer;transition:all .2s ease;user-select:none}
+.craft-card{border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff;cursor:pointer;transition:all .2s ease}
 .craft-card:hover{border-color:var(--red);box-shadow:var(--shadow);transform:translateY(-2px);background:#fff9fa}
-.craft-card.selected{border-color:var(--red);background:#fdecef;box-shadow:0 4px 12px rgba(179,18,44,.15)}
+.craft-card.selected{border-color:var(--red);background:#fdecef}
 .craft-card h3{margin:0 0 6px;font-size:14px}
 .craft-card p{margin:0;font-size:12px;color:var(--muted)}
 .craft-card b{color:var(--dark-red)}
@@ -51,22 +51,12 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 .route-box h3{margin:0 0 6px;font-size:15px}
 .route-box p{margin:0;font-size:13px;color:#444}
 .route-box .mode{display:inline-block;background:#fdecef;color:var(--red);font-size:12px;padding:3px 8px;border-radius:999px;font-weight:700;margin-bottom:6px}
-.route-box button{margin-top:8px;padding:8px 12px;border:none;border-radius:8px;background:var(--dark-red);color:#fff;font-size:12px;cursor:pointer}
-.card{border:1px solid var(--border);border-radius:16px;padding:12px;background:#fafbfc}
+.faq-item{border:1px solid var(--border);border-radius:12px;background:#fff;padding:12px;margin-bottom:10px}
+.faq-q{font-weight:700;font-size:14px;color:var(--red);margin-bottom:6px}
+.faq-a{font-size:13px;color:#444;line-height:1.45}
 .field{border:1px solid var(--border);border-radius:12px;background:#fff;padding:8px 12px;margin-bottom:10px}
 .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
-.field input,.field select,.field textarea{width:100%;border:none;outline:none;font-size:15px;font-family:inherit;background:transparent}
-.counter-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.counter{display:flex;align-items:center;gap:10px}
-.counter button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:#fff;font-size:16px;cursor:pointer}
-.btn-primary{width:100%;background:var(--red);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer}
-.btn-ghost{width:100%;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:14px;cursor:pointer;margin-top:8px}
-.success{background:#e8f5e9;border-left:4px solid #2e7d32;padding:12px;border-radius:8px;margin-top:10px;font-size:13px;display:none}
-.error{background:#fdecea;border-left:4px solid #c62828;padding:12px;border-radius:8px;margin-top:10px;font-size:13px;display:none}
-.bookings-list{list-style:none;padding:0;margin:10px 0}
-.bookings-list li{background:#fafbfc;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px}
-.total-box{background:#fff8e7;border:1px solid #e7cf8a;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
-.total-box strong{color:var(--dark-red);font-size:16px}
+.field select{width:100%;border:none;outline:none;font-size:15px;font-family:inherit;background:transparent}
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 0;font-size:11px;color:var(--muted);z-index:500}
 .bottom-nav button{border:none;background:transparent;font-family:inherit;font-size:11px;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 10px}
 .bottom-nav button.active{color:var(--red);font-weight:700}
@@ -92,23 +82,30 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
     <button class="tab" data-tab="afisha">Афиша</button>
     <button class="tab" data-tab="map">Карта</button>
     <button class="tab" data-tab="booking">Запись</button>
+    <button class="tab" data-tab="faq">FAQ</button>
   </div>
   <div class="ornament"></div>
 
   <section class="panel active" id="panel-crafts">
     <h1>Планируйте путешествие по ремёслам Мордовии</h1>
-    <p class="lead">Это <strong>групповые занятия</strong>: выберите ремесло и забронируйте место на мастер-класс на удобное для вас время.</p>
+    <p class="lead">Это <strong>групповые занятия</strong>: выберите ремесло и узнайте контакты мастерской для записи.</p>
     <h2>Основные ремёсла</h2>
     <div class="grid2" id="craftsGrid"></div>
   </section>
 
   <section class="panel" id="panel-afisha">
     <h1>Афиша групповых мастер-классов</h1>
-    <p class="lead">Это <strong>групповые занятия</strong>: вместе с вами в мастерской работают другие участники. В стоимость входят материалы, инструменты и помощь мастера.</p>
+    <p class="lead">Это <strong>групповые занятия</strong>: вместе с вами в мастерской работают другие участники. Нажмите «Записаться», чтобы увидеть контакты мастерской.</p>
     <div id="afishaFilterBar" style="display:none;margin-bottom:12px">
-      <button class="btn-ghost" id="showAllBtn" style="margin-top:0">Показать все мастер-классы</button>
+      <button class="tab" id="showAllBtn">Показать все мастер-классы</button>
     </div>
     <div class="afisha-list" id="afishaList"></div>
+  </section>
+
+  <section class="panel" id="panel-faq">
+    <h1>Частые вопросы</h1>
+    <p class="lead">Ответы на популярные вопросы о ремёслах, мастер-классах, стоимости и проезде.</p>
+    <div id="faqList"></div>
   </section>
 
   <section class="panel" id="panel-map">
@@ -120,33 +117,24 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
   </section>
 
   <section class="panel" id="panel-booking">
-    <h1>Забронировать место</h1>
-    <div class="card">
-      <div class="field">
-        <label>Мастер-класс *</label>
-        <select id="craftSelect"><option value="">— Выберите мастер-класс —</option></select>
-      </div>
-      <div class="field"><label>Ваше имя *</label><input type="text" id="name" placeholder="Анна Иванова"></div>
-      <div class="field"><label>Телефон или email *</label><input type="text" id="contact" placeholder="Для связи"></div>
-      <div class="field"><label>Дата мастер-класса *</label><input type="date" id="date"></div>
-      <div class="field"><label>Время</label><input type="text" id="time" readonly placeholder="Выберите мастер-класс в афише"></div>
-      <div class="field">
-        <label>Количество человек</label>
-        <div class="counter-row">
-          <div class="counter">
-            <button type="button" id="minus">−</button><span id="count">1</span><button type="button" id="plus">+</button>
-          </div>
-        </div>
-      </div>
-      <div class="field"><label>Пожелания</label><textarea id="comment" rows="2"></textarea></div>
-      <div class="total-box"><span>Итого к оплате:</span><strong id="totalPrice">0 ₽</strong></div>
-      <button class="btn-primary" id="bookBtn">Забронировать место</button>
-      <button class="btn-ghost" id="clearBtn">Очистить форму</button>
-      <div class="success" id="successBox"></div>
-      <div class="error" id="errorBox"></div>
+    <h1>Запись на мастер-класс</h1>
+    <p class="lead">Выберите мастер-класс — мы покажем контакты мастерской, куда можно обратиться для записи.</p>
+    <div class="field">
+      <label>Мастер-класс *</label>
+      <select id="craftSelect"><option value="">— Выберите мастер-класс —</option></select>
     </div>
-    <h2>Ваши заявки</h2>
-    <ul class="bookings-list" id="bookingsList"></ul>
+    <div id="contactBox" style="display:none;">
+      <div class="route-box" style="margin-bottom:10px;">
+        <span class="mode">Контакты мастерской</span>
+        <h3 id="contactTitle"></h3>
+        <p><strong>Телефон:</strong> <span id="contactPhone"></span></p>
+        <p><strong>Email:</strong> <span id="contactEmail"></span></p>
+        <p><strong>Место:</strong> <span id="contactPlace"></span></p>
+        <p><strong>Дата и время:</strong> <span id="contactDateTime"></span></p>
+        <p><strong>Стоимость:</strong> <span id="contactPrice"></span></p>
+      </div>
+      <p style="font-size:12.5px;color:#666;">Позвоните или напишите в мастерскую, чтобы подтвердить запись.</p>
+    </div>
   </section>
 
   <div class="bottom-nav">
@@ -154,10 +142,10 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
     <button data-tab="afisha"><span class="ico">📅</span>Афиша</button>
     <button data-tab="map"><span class="ico">🗺️</span>Карта</button>
     <button data-tab="booking"><span class="ico">✍️</span>Запись</button>
+    <button data-tab="faq"><span class="ico">❓</span>FAQ</button>
   </div>
 </div>
 
-<!-- Чат-помощник -->
 <div id="chatWidget" style="position:fixed;bottom:80px;right:16px;z-index:9999;font-family:'Segoe UI',Arial,sans-serif;">
   <div id="chatWindow" style="display:none;width:300px;max-width:calc(100vw - 32px);height:400px;background:#fff;border:1px solid #e4e7eb;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15);overflow:hidden;flex-direction:column;">
     <div style="background:#b3122c;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
@@ -175,12 +163,12 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 
 <script>
 const craftsData = {
-  wood:{title:"Резьба по дереву",place:"Подлесная Тавла",desc:"Союз «Эрмезь»"},
-  matryoshka:{title:"Роспись матрёшек",place:"Теньгушево",desc:"Деревянные матрёшки"},
-  valenki:{title:"Валяние валенок",place:"Урусово",desc:"Валяльный промысел"},
-  lapti:{title:"Плетение лаптей и лозы",place:"Мордовия",desc:"Косое плетение"},
-  ceramics:{title:"Художественная керамика",place:"Саранск",desc:"Гончарное дело"},
-  embroidery:{title:"Мордовская вышивка и ткачество",place:"Саранск",desc:"Национальный орнамент"}
+  wood:{title:"Резьба по дереву",place:"Подлесная Тавла",desc:"Союз «Эрмезь»",phone:"+7 (8342) 12-34-56",email:"ermez@mordovia-crafts.ru"},
+  matryoshka:{title:"Роспись матрёшек",place:"Теньгушево",desc:"Деревянные матрёшки",phone:"+7 (8342) 22-33-44",email:"tengushevo@mordovia-crafts.ru"},
+  valenki:{title:"Валяние валенок",place:"Урусово",desc:"Валяльный промысел",phone:"+7 (8342) 33-44-55",email:"urusovo@mordovia-crafts.ru"},
+  lapti:{title:"Плетение лаптей и лозы",place:"Мордовия",desc:"Косое плетение",phone:"+7 (8342) 44-55-66",email:"lapti@mordovia-crafts.ru"},
+  ceramics:{title:"Художественная керамика",place:"Саранск",desc:"Гончарное дело",phone:"+7 (8342) 55-66-77",email:"keramika@mordovia-crafts.ru"},
+  embroidery:{title:"Мордовская вышивка и ткачество",place:"Саранск",desc:"Национальный орнамент",phone:"+7 (8342) 66-77-88",email:"vyshivka@mordovia-crafts.ru"}
 };
 
 const afishaData = [
@@ -222,7 +210,7 @@ function switchTab(tab){
   if(tab==='map' && !window._mapReady) initMap();
 }
 document.querySelectorAll('.tab, .bottom-nav button').forEach(b=>{
-  b.addEventListener('click',()=>switchTab(b.dataset.tab));
+  if(b.dataset.tab) b.addEventListener('click',()=>switchTab(b.dataset.tab));
 });
 
 const afishaList = document.getElementById('afishaList');
@@ -246,9 +234,7 @@ function renderAfisha(filter){
       </div>`;
     card.querySelector('button').onclick = ()=>{
       craftSelect.value = item.id;
-      document.getElementById('date').value = item.isoDate;
-      document.getElementById('time').value = item.time;
-      updateTotal();
+      showContacts(item);
       switchTab('booking');
     };
     afishaList.appendChild(card);
@@ -293,103 +279,142 @@ const routeList = document.getElementById('routeList');
 places.forEach(p=>{
   const box = document.createElement('div');
   box.className='route-box';
-  box.innerHTML = `<span class="mode">${p.mode}</span><h3>${p.name} — ${craftsData[p.key].title}</h3><p>${p.how}</p><button type="button">Показать на карте</button>`;
-  box.querySelector('button').onclick = ()=>{
-    if(!window._mapReady) initMap();
-    window._map && window._map.setView([p.lat,p.lng],10);
-    document.getElementById('map').scrollIntoView({behavior:'smooth'});
-  };
+  box.innerHTML = `<span class="mode">${p.mode}</span><h3>${p.name} — ${craftsData[p.key].title}</h3><p>${p.how}</p>`;
   routeList.appendChild(box);
 });
 
-let count = 1;
-const countEl = document.getElementById('count');
-const totalEl = document.getElementById('totalPrice');
-
-function updateTotal(){
-  const val = craftSelect.value;
-  const mk = afishaData.find(a=>a.id===val);
-  const price = mk ? mk.price : 0;
-  totalEl.textContent = (price * count) + ' ₽';
+const contactBox = document.getElementById('contactBox');
+function showContacts(mk){
+  if(!mk){ contactBox.style.display='none'; return; }
+  const c = craftsData[mk.craft];
+  document.getElementById('contactTitle').textContent = c.title + ' — ' + mk.work;
+  document.getElementById('contactPhone').textContent = c.phone;
+  document.getElementById('contactEmail').textContent = c.email;
+  document.getElementById('contactPlace').textContent = mk.place;
+  document.getElementById('contactDateTime').textContent = mk.date + ', ' + mk.time;
+  document.getElementById('contactPrice').textContent = mk.price + ' ₽ / чел.';
+  contactBox.style.display='block';
 }
 
-craftSelect.addEventListener('change', updateTotal);
-document.getElementById('plus').onclick = ()=>{count=Math.min(10,count+1);countEl.textContent=count;updateTotal();};
-document.getElementById('minus').onclick = ()=>{count=Math.max(1,count-1);countEl.textContent=count;updateTotal();};
+craftSelect.addEventListener('change', function(){
+  const mk = afishaData.find(a => a.id === craftSelect.value);
+  showContacts(mk);
+});
 
-const successBox = document.getElementById('successBox');
-const errorBox = document.getElementById('errorBox');
-function showMsg(el,html){el.innerHTML=html;el.style.display='block';}
+const faqData = [
+  {q:"Можно ли с детьми?",a:"Да, с детьми от 6 лет, до 12 — со взрослым."},
+  {q:"Что входит в стоимость?",a:"Материалы, инструменты и помощь мастера."},
+  {q:"Сколько длится мастер-класс?",a:"1,5–2 часа в зависимости от ремесла."},
+  {q:"Как забронировать место?",a:"Выберите мастер-класс в афише, нажмите «Записаться» и свяжитесь с мастерской по контактам."},
+  {q:"Можно ли группой?",a:"Да, укажите количество человек при обращении в мастерскую."},
+  {q:"Как добраться?",a:"Смотрите вкладку «Карта» — там точки и советы по транспорту."},
+  {q:"Нужно ли уметь заранее?",a:"Нет, мастер-классы для новичков."},
+  {q:"Можно забрать изделие?",a:"Да, всё, что сделаете, остаётся у вас."},
+  {q:"Если не могу прийти?",a:"Предупредите мастерскую заранее по телефону или email."},
+  {q:"Есть ли скидки?",a:"Да, для школьников и студентов — уточняйте."},
+  {q:"Оплата на месте?",a:"Да, наличными или переводом."},
+  {q:"Сколько человек в группе?",a:"Обычно от 4 до 10."},
+  {q:"Что взять с собой?",a:"Сменную одежду и хорошее настроение, материалы уже есть."},
+  {q:"Можно без записи?",a:"Лучше записаться заранее, мест ограничено."},
+  {q:"Есть для взрослых?",a:"Да, большинство мастер-классов подходят взрослым."},
+  {q:"Где резьба по дереву?",a:"В селе Подлесная Тавла, Союз «Эрмезь»."},
+  {q:"Где матрёшки?",a:"В селе Теньгушево."},
+  {q:"Где валяние валенок?",a:"В селе Урусово."},
+  {q:"Где вышивка?",a:"В Саранске."},
+  {q:"Где керамика?",a:"В Саранске у гончаров Мордовии."},
+  {q:"Сколько стоит резьба?",a:"От 900 до 1500 ₽."},
+  {q:"Сколько стоят матрёшки?",a:"От 1200 до 2400 ₽."},
+  {q:"Сколько стоят валенки?",a:"От 1800 до 2100 ₽."},
+  {q:"Сколько стоит вышивка?",a:"От 1300 до 1600 ₽."},
+  {q:"Сколько стоит керамика?",a:"От 1400 до 1700 ₽."},
+   {q:"Сколько стоят лапти?",a:"От 1000 до 1100 ₽."},
+  {q:"Как доехать до Подлесной Тавлы?",a:"Автобусы из Саранска в сторону Кочкурово или на машине по Р-158."},
+  {q:"Как доехать до Теньгушева?",a:"Из Саранска через Краснослободск и Темников, лучше на машине."},
+  {q:"Как доехать до Урусова?",a:"Из Саранска через Ардатов, на машине около 2 часов."},
+  {q:"Можно индивидуально?",a:"Да, по договорённости с мастером."},
+  {q:"Минимальный возраст?",a:"6 лет для большинства мастер-классов."},
+  {q:"Нужна ли предоплата?",a:"Уточняйте в мастерской."},
+  {q:"Можно перенести запись?",a:"Да, если предупредить заранее."},
+  {q:"Есть ли парковка?",a:"В Саранске — городская, в сёлах — у дома мастера."},
+  {q:"Можно на автобусе?",a:"До Подлесной Тавлы и Саранска — да, до других удобнее на машине."},
+  {q:"Работают в выходные?",a:"Да, большинство мастер-классов по выходным."},
+  {q:"Можно мастер-класс на заказ?",a:"Да, обсуждается с мастером."},
+  {q:"Для школьной группы?",a:"Да, принимаем школьные группы."},
+  {q:"Можно семьёй?",a:"Да, семейные группы приветствуются."},
+  {q:"Сколько стоит для ребёнка?",a:"Уточняйте в мастерской."},
+  {q:"Есть в будни?",a:"Да, по договорённости."},
+  {q:"Можно купить сувенир?",a:"Да, у мастеров есть готовые изделия."},
+  {q:"Как связаться с мастером?",a:"Через контакты мастерской на вкладке «Запись»."},
+  {q:"Что если опоздаю?",a:"Предупредите мастерскую по телефону."},
+  {q:"Можно фотографировать?",a:"Да, свои работы и процесс — можно."},
+  {q:"Есть по нескольким ремёслам сразу?",a:"Обычно одно занятие — одно ремесло."},
+  {q:"Можно подарить мастер-класс?",a:"Уточняйте в мастерской."},
+  {q:"Можно со своим материалом?",a:"Обсудите с мастером заранее."},
+  {q:"Как выбрать мастер-класс?",a:"Нажмите на карточку ремесла на главной — откроется афиша."},
+  {q:"Что такое «Эрмезь»?",a:"Объединение мастеров резьбы по дереву."},
+  {q:"Кто проводит занятия?",a:"Местные мастера и ремесленники Мордовии."},
+  {q:"Можно связаться до записи?",a:"Да, контакты мастерской указаны на вкладке «Запись»."},
+  {q:"Есть для начинающих?",a:"Да, большинство мастер-классов для новичков."},
+  {q:"Есть продвинутые?",a:"Можно договориться с мастером."},
+  {q:"Самый популярный?",a:"Резьба по дереву и роспись матрёшек."},
+  {q:"Можно зрителем?",a:"Уточните у мастера."},
+  {q:"Есть ткачество?",a:"Да, в Саранске."},
+  {q:"Есть вышивка бисером?",a:"Да, отдельные занятия."},
+  {q:"Что такое мордовская вышивка?",a:"Традиционная вышивка с орнаментом."},
+  {q:"Что такое мордовские лапти?",a:"Традиционная обувь с косым плетением."},
+  {q:"Можно плести из лозы?",a:"Да, учат делать корзины."},
+  {q:"Есть гончарный круг?",a:"Да, в Саранске."},
+  {q:"Можно сделать игрушку?",a:"Да, лепят глиняные игрушки."},
+  {q:"Можно свалять валенки?",a:"Да, в Урусове."},
+  {q:"Есть валяние панно?",a:"Да, художественное валяние."},
+  {q:"Можно расписать свою матрёшку?",a:"Да, в Теньгушеве."},
+  {q:"Сколько времени на матрёшку?",a:"1,5–2 часа."},
+  {q:"Сколько времени на резьбу?",a:"1,5–2 часа."},
+  {q:"Сколько времени на валяние?",a:"Около 2 часов."},
+  {q:"Можно два мастер-класса в день?",a:"Да, если они в одном городе."},
+  {q:"Есть в январе?",a:"Да, резьба и матрёшки."},
+  {q:"Есть в феврале?",a:"Да, валенки, вышивка, керамика, лапти."},
+  {q:"Есть в марте?",a:"Да, резьба, вышивка, валяние, керамика."},
+  {q:"Есть в апреле?",a:"Да, плетение из лозы."},
+  {q:"Где расписание?",a:"На вкладке «Афиша»."},
+  {q:"Можно на несколько человек?",a:"Укажите количество при обращении в мастерскую."},
+  {q:"Можно заранее?",a:"Да, запись доступна заранее."},
+  {q:"Можно отменить?",a:"Предупредите мастерскую заранее."},
+  {q:"Можно с питомцем?",a:"Уточните у мастера."},
+  {q:"Есть для больших групп?",a:"Да, условия индивидуальные."},
+  {q:"Можно в школе?",a:"Да, возможен выездной формат."},
+  {q:"Есть для корпоративов?",a:"Да, уточняйте условия."},
+  {q:"Можно купить изделие мастера?",a:"Да, готовые работы есть у мастеров."},
+  {q:"Есть роспись по дереву?",a:"Да, на мастер-классах."},
+  {q:"Можно сделать ложку?",a:"Да, есть мастер-класс по резьбе ложки."},
+  {q:"Можно сделать шкатулку?",a:"Да, на мастер-классе по резьбе."},
+  {q:"Можно сделать корзину?",a:"Да, на мастер-классе по лозе."},
+  {q:"Можно семейную матрёшку?",a:"Да, есть роспись набора."},
+  {q:"Если никогда не держал инструмент?",a:"Мастер покажет и поможет."},
+  {q:"Можно с другом?",a:"Да, приходите вместе."},
+  {q:"Можно одному?",a:"Да, попадёте в группу."},
+  {q:"Есть для мужчин?",a:"Да, все мастер-классы подходят."},
+  {q:"Есть для женщин?",a:"Да, например вышивка, матрёшки, валяние."},
+  {q:"Можно научиться за один раз?",a:"Да, сделаете готовое изделие."},
+  {q:"Можно продолжить обучение?",a:"Да, можно записаться на другие мастер-классы."},
+  {q:"Есть по народным промыслам?",a:"Да, все мастер-классы про народные ремёсла."},
+  {q:"Где узнать больше о ремёслах?",a:"На главной странице и во вкладке «Афиша»."},
+  {q:"Есть ли скидка на день рождения?",a:"Уточняйте в мастерской."},
+  {q:"Можно прийти компанией?",a:"Да, договоритесь с мастерской."},
+  {q:"Есть ли сертификаты?",a:"Уточняйте в мастерской."}
+];
 
-function loadBookings(){
-  const data = JSON.parse(localStorage.getItem('craftBookings')||'[]');
-  const list = document.getElementById('bookingsList');
-  list.innerHTML = '';
-  if(!data.length){list.innerHTML='<li>Пока нет заявок.</li>';return;}
-  data.forEach(b=>{
-    const li = document.createElement('li');
-    li.innerHTML = `<strong>${b.name}</strong> — ${b.craft}<br>Дата: ${b.date}${b.time?', время: '+b.time:''}, человек: ${b.people}<br>Стоимость: ${b.total ? b.total+' ₽' : '—'}<br>Контакт: ${b.contact}`;
-    list.appendChild(li);
+const faqList = document.getElementById('faqList');
+if(faqList){
+  faqData.forEach(item=>{
+    const div = document.createElement('div');
+    div.className = 'faq-item';
+    div.innerHTML = `<div class="faq-q">${item.q}</div><div class="faq-a">${item.a}</div>`;
+    faqList.appendChild(div);
   });
 }
 
-document.getElementById('clearBtn').onclick = ()=>{
-  craftSelect.value='';
-  document.getElementById('name').value='';
-  document.getElementById('contact').value='';
-  document.getElementById('date').value='';
-  document.getElementById('time').value='';
-  document.getElementById('comment').value='
-    document.getElementById('clearBtn').onclick = ()=>{
-    craftSelect.value='';
-    document.getElementById('name').value='';
-    document.getElementById('contact').value='';
-    document.getElementById('date').value='';
-    document.getElementById('time').value='';
-    document.getElementById('comment').value='';
-    count=1;countEl.textContent='1';
-    updateTotal();
-    successBox.style.display='none';errorBox.style.display='none';
-  };
-
-  document.getElementById('bookBtn').onclick = async ()=>{
-    successBox.style.display='none';errorBox.style.display='none';
-    const val = craftSelect.value;
-    const mk = afishaData.find(a=>a.id===val);
-    const name = document.getElementById('name').value.trim();
-    const contact = document.getElementById('contact').value.trim();
-    const date = document.getElementById('date').value;
-    const time = document.getElementById('time').value;
-    const comment = document.getElementById('comment').value.trim();
-
-    if(!mk){return showMsg(errorBox,'Пожалуйста, выберите мастер-класс.');}
-    if(!name){return showMsg(errorBox,'Пожалуйста, укажите имя.');}
-    if(!contact){return showMsg(errorBox,'Пожалуйста, укажите телефон или email.');}
-    if(!date){return showMsg(errorBox,'Пожалуйста, выберите дату.');}
-
-    const total = mk.price * count;
-    const booking = {craft:craftsData[mk.craft].title + ' — ' + mk.work, name, contact, date, time, people:count, total, comment};
-    const data = JSON.parse(localStorage.getItem('craftBookings')||'[]');
-    data.push(booking);
-    localStorage.setItem('craftBookings',JSON.stringify(data));
-    loadBookings();
-
-    showMsg(successBox,`✅ Спасибо, <strong>${name}</strong>! Вы забронировали «${booking.craft}» на ${date}${time?', '+time:''}. Стоимость: <strong>${total} ₽</strong>.`);
-
-    craftSelect.value='';
-    document.getElementById('name').value='';
-    document.getElementById('contact').value='';
-    document.getElementById('date').value='';
-    document.getElementById('time').value='';
-    document.getElementById('comment').value='';
-    count=1;countEl.textContent='1';
-    updateTotal();
-  };
-
-  // Запуск при загрузке
-  renderAfisha(null);
-  updateTotal();
-  loadBookings();
+renderAfisha(null);
 </script>
 
 <script>
