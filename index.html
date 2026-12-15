@@ -14,7 +14,6 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color
   max-width:430px;margin:0 auto;background:#fff;min-height:100vh;
   box-shadow:0 0 40px rgba(0,0,0,.08);padding-bottom:92px;position:relative;overflow:hidden;
 }
-/* очень приглушённый фон на всех вкладках */
 .app::before{
   content:"";position:absolute;inset:0;
   background-image:url('сара.jpg');
@@ -31,7 +30,6 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color
 }
 .logo-icon img{width:100%;height:100%;object-fit:cover;display:block}
 .logo-text{position:relative}
-/* картинка «мордовия на фон» сверху за названием */
 .logo-text::before{
   content:"";position:absolute;left:-6px;top:-16px;width:120px;height:60px;
   background-image:url('мордовия на фоне.jpg');background-size:contain;background-repeat:no-repeat;
@@ -40,13 +38,13 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color
 .logo-text strong{display:block;font-size:18px;line-height:1.1}
 .logo-text span{font-size:11px;letter-spacing:1.5px;color:var(--muted)}
 .top-actions{display:flex;gap:8px}
-.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;position:relative;cursor:pointer}
+.icon-btn .badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 
 .tabs{display:flex;gap:6px;padding:0 12px;border-bottom:1px solid var(--border);overflow-x:auto;background:#fff}
 .tab{flex:1;min-width:78px;text-align:center;padding:12px 8px;border:none;background:transparent;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;font-family:inherit;white-space:nowrap}
 .tab.active{color:var(--text);font-weight:700;border-bottom-color:var(--red)}
 
-/* Орнамент из вашей картинки */
 .ornament{
   height:24px;
   background-image:url('орнамент мордовия.jpg');
@@ -101,6 +99,8 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 .bottom-nav button{border:none;background:transparent;font-family:inherit;font-size:11px;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px}
 .bottom-nav button.active{color:var(--red);font-weight:700}
 .bottom-nav .ico{font-size:18px;line-height:1}
+.fav-btn{width:42px;height:40px;border:1px solid var(--red);border-radius:10px;background:#fff;color:var(--red);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fav-btn.active{background:var(--red);color:#fff}
 </style>
 </head>
 <body>
@@ -111,9 +111,8 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
       <div class="logo-text"><strong>Мордовия</strong><span>РЕМЁСЛА</span></div>
     </div>
     <div class="top-actions">
-      <div class="icon-btn">♥</div>
-      <div class="icon-btn">⏱</div>
-      <div class="icon-btn">👤</div>
+      <button class="icon-btn" id="favBtn" title="Избранное">♥<span class="badge" id="favCount">0</span></button>
+      <button class="icon-btn" id="upcomingBtn" title="Предстоящие записи">⏱<span class="badge" id="upcomingCount">0</span></button>
     </div>
   </div>
 
@@ -220,18 +219,18 @@ const craftsData = {
 };
 
 const afishaData = [
-  {id:"mk1",date:"20 января 2026",time:"11:00",craft:"wood",place:"Подлесная Тавла",teacher:"Союз «Эрмезь»",work:"Резная шкатулка",price:1500,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><rect x="120" y="70" width="160" height="80" rx="10" fill="#8b5a2b"/><circle cx="200" cy="110" r="14" fill="#d4af37"/></svg>`},
-  {id:"mk2",date:"25 января 2026",time:"14:00",craft:"matryoshka",place:"Теньгушево",teacher:"Теньгушевские мастера",work:"Роспись матрёшки",price:1200,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="200" cy="110" rx="38" ry="55" fill="#b3122c"/><circle cx="200" cy="70" r="24" fill="#f5d7a1"/></svg>`},
-  {id:"mk3",date:"1 февраля 2026",time:"12:00",craft:"valenki",place:"Урусово",teacher:"Урусовские мастера",work:"Валяние валенок",price:1800,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><rect x="140" y="80" width="50" height="70" fill="#9aa7b5"/><rect x="210" y="80" width="50" height="70" fill="#7f8c9b"/></svg>`},
-  {id:"mk4",date:"8 февраля 2026",time:"15:00",craft:"embroidery",place:"Саранск",teacher:"Мастера вышивки",work:"Мордовская вышивка",price:1300,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><g stroke="#b3122c" stroke-width="5" fill="none"><path d="M80 100 l30 -30 l30 30 l-30 30 z"/><path d="M180 100 l30 -30 l30 30 l-30 30 z"/><path d="M280 100 l30 -30 l30 30 l-30 30 z"/></g></svg>`},
-  {id:"mk5",date:"15 февраля 2026",time:"13:00",craft:"ceramics",place:"Саранск",teacher:"Гончары Мордовии",work:"Глиняная игрушка",price:1400,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><ellipse cx="200" cy="120" rx="50" ry="40" fill="#c07a4a"/></svg>`},
-  {id:"mk6",date:"22 февраля 2026",time:"11:30",craft:"lapti",place:"Мордовия",teacher:"Мастера плетения",work:"Плетение лаптей",price:1000,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M120 120 q40 -40 80 0 q40 40 80 0" fill="none" stroke="#8a6b3a" stroke-width="8"/></svg>`},
-  {id:"mk7",date:"1 марта 2026",time:"12:00",craft:"wood",place:"Подлесная Тавла",teacher:"Союз «Эрмезь»",work:"Резьба ложки",price:900,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><ellipse cx="150" cy="100" rx="30" ry="22" fill="#8b5a2b"/><rect x="175" y="94" width="120" height="12" rx="6" fill="#a9713a"/></svg>`},
-  {id:"mk8",date:"8 марта 2026",time:"14:00",craft:"embroidery",place:"Саранск",teacher:"Мастера вышивки",work:"Вышивка бисером",price:1600,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><circle cx="200" cy="100" r="30" fill="#b3122c"/></svg>`},
-  {id:"mk9",date:"15 марта 2026",time:"11:00",craft:"valenki",place:"Урусово",teacher:"Урусовские мастера",work:"Панно из шерсти",price:2100,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><rect x="110" y="60" width="180" height="90" rx="10" fill="#9aa7b5"/></svg>`},
-  {id:"mk10",date:"22 марта 2026",time:"13:30",craft:"ceramics",place:"Саранск",teacher:"Гончары Мордовии",work:"Гончарный круг",price:1700,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><path d="M150 70 q50 -20 100 0 v80 q-50 20 -100 0 z" fill="#c07a4a"/></svg>`},
-  {id:"mk11",date:"29 марта 2026",time:"12:00",craft:"matryoshka",place:"Теньгушево",teacher:"Теньгушевские мастера",work:"Семейная матрёшка",price:2400,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="200" cy="105" rx="30" ry="46" fill="#8a0d21"/></svg>`},
-  {id:"mk12",date:"5 апреля 2026",time:"11:00",craft:"lapti",place:"Мордовия",teacher:"Мастера плетения",work:"Корзина из лозы",price:1100,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M140 90 q60 -40 120 0 l-15 80 h-90 z" fill="#a9854a"/></svg>`}
+  {id:"mk1",date:"20 января 2026",isoDate:"2026-01-20",time:"11:00",craft:"wood",place:"Подлесная Тавла",teacher:"Союз «Эрмезь»",work:"Резная шкатулка",price:1500,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><rect x="120" y="70" width="160" height="80" rx="10" fill="#8b5a2b"/><circle cx="200" cy="110" r="14" fill="#d4af37"/></svg>`},
+  {id:"mk2",date:"25 января 2026",isoDate:"2026-01-25",time:"14:00",craft:"matryoshka",place:"Теньгушево",teacher:"Теньгушевские мастера",work:"Роспись матрёшки",price:1200,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="200" cy="110" rx="38" ry="55" fill="#b3122c"/><circle cx="200" cy="70" r="24" fill="#f5d7a1"/></svg>`},
+  {id:"mk3",date:"1 февраля 2026",isoDate:"2026-02-01",time:"12:00",craft:"valenki",place:"Урусово",teacher:"Урусовские мастера",work:"Валяние валенок",price:1800,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><rect x="140" y="80" width="50" height="70" fill="#9aa7b5"/><rect x="210" y="80" width="50" height="70" fill="#7f8c9b"/></svg>`},
+  {id:"mk4",date:"8 февраля 2026",isoDate:"2026-02-08",time:"15:00",craft:"embroidery",place:"Саранск",teacher:"Мастера вышивки",work:"Мордовская вышивка",price:1300,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><g stroke="#b3122c" stroke-width="5" fill="none"><path d="M80 100 l30 -30 l30 30 l-30 30 z"/><path d="M180 100 l30 -30 l30 30 l-30 30 z"/><path d="M280 100 l30 -30 l30 30 l-30 30 z"/></g></svg>`},
+  {id:"mk5",date:"15 февраля 2026",isoDate:"2026-02-15",time:"13:00",craft:"ceramics",place:"Саранск",teacher:"Гончары Мордовии",work:"Глиняная игрушка",price:1400,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><ellipse cx="200" cy="120" rx="50" ry="40" fill="#c07a4a"/></svg>`},
+  {id:"mk6",date:"22 февраля 2026",isoDate:"2026-02-22",time:"11:30",craft:"lapti",place:"Мордовия",teacher:"Мастера плетения",work:"Плетение лаптей",price:1000,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M120 120 q40 -40 80 0 q40 40 80 0" fill="none" stroke="#8a6b3a" stroke-width="8"/></svg>`},
+  {id:"mk7",date:"1 марта 2026",isoDate:"2026-03-01",time:"12:00",craft:"wood",place:"Подлесная Тавла",teacher:"Союз «Эрмезь»",work:"Резьба ложки",price:900,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><ellipse cx="150" cy="100" rx="30" ry="22" fill="#8b5a2b"/><rect x="175" y="94" width="120" height="12" rx="6" fill="#a9713a"/></svg>`},
+  {id:"mk8",date:"8 марта 2026",isoDate:"2026-03-08",time:"14:00",craft:"embroidery",place:"Саранск",teacher:"Мастера вышивки",work:"Вышивка бисером",price:1600,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><circle cx="200" cy="100" r="30" fill="#b3122c"/></svg>`},
+  {id:"mk9",date:"15 марта 2026",isoDate:"2026-03-15",time:"11:00",craft:"valenki",place:"Урусово",teacher:"Урусовские мастера",work:"Панно из шерсти",price:2100,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><rect x="110" y="60" width="180" height="90" rx="10" fill="#9aa7b5"/></svg>`},
+  {id:"mk10",date:"22 марта 2026",isoDate:"2026-03-22",time:"13:30",craft:"ceramics",place:"Саранск",teacher:"Гончары Мордовии",work:"Гончарный круг",price:1700,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><path d="M150 70 q50 -20 100 0 v80 q-50 20 -100 0 z" fill="#c07a4a"/></svg>`},
+  {id:"mk11",date:"29 марта 2026",isoDate:"2026-03-29",time:"12:00",craft:"matryoshka",place:"Теньгушево",teacher:"Теньгушевские мастера",work:"Семейная матрёшка",price:2400,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="200" cy="105" rx="30" ry="46" fill="#8a0d21"/></svg>`},
+  {id:"mk12",date:"5 апреля 2026",isoDate:"2026-04-05",time:"11:00",craft:"lapti",place:"Мордовия",teacher:"Мастера плетения",work:"Корзина из лозы",price:1100,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M140 90 q60 -40 120 0 l-15 80 h-90 z" fill="#a9854a"/></svg>`}
 ];
 
 const worksData = [
@@ -393,14 +392,18 @@ document.querySelectorAll('.tab, .bottom-nav button').forEach(b=>{
 
 const afishaList = document.getElementById('afishaList');
 const afishaFilterBar = document.getElementById('afishaFilterBar');
+let currentFilter = null;
 
 function renderAfisha(filter){
+  if(filter !== undefined) currentFilter = filter;
+  filter = currentFilter;
   afishaList.innerHTML = '';
   const list = filter ? afishaData.filter(x=>x.craft===filter) : afishaData;
   list.forEach(item=>{
     const c = craftsData[item.craft];
     const card = document.createElement('div');
     card.className='afisha-card';
+    const fav = isFav(item.id);
     card.innerHTML = `
       <div class="afisha-img">${item.svg}<span class="badge-group">Групповой</span></div>
       <div class="afisha-body">
@@ -408,13 +411,17 @@ function renderAfisha(filter){
         <div class="afisha-title">${c.title}</div>
         <div class="afisha-meta"><strong>Что будем делать:</strong> ${item.work}<br>Место: ${item.place}<br>Мастер: ${item.teacher}</div>
         <div class="afisha-price">Стоимость: ${item.price} ₽ / чел.</div>
-        <button type="button">Записаться</button>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button type="button" class="book-btn" style="flex:1;margin-top:0;">Записаться</button>
+          <button type="button" class="fav-btn ${fav?'active':''}">♥</button>
+        </div>
       </div>`;
-    card.querySelector('button').onclick = ()=>{
+    card.querySelector('.book-btn').onclick = ()=>{
       craftSelect.value = item.id;
       showContacts(item);
       switchTab('booking');
     };
+    card.querySelector('.fav-btn').onclick = ()=> toggleFav(item.id);
     afishaList.appendChild(card);
   });
   afishaFilterBar.style.display = filter ? 'block' : 'none';
@@ -527,7 +534,72 @@ if(faqList){
   });
 }
 
+/* ===== ИЗБРАННОЕ И ПРЕДСТОЯЩИЕ ===== */
+const favKey = 'craftFavorites';
+function getFavs(){ return JSON.parse(localStorage.getItem(favKey) || '[]'); }
+function saveFavs(arr){ localStorage.setItem(favKey, JSON.stringify(arr)); updateCounters(); }
+function isFav(id){ return getFavs().includes(id); }
+function toggleFav(id){
+  let favs = getFavs();
+  if(favs.includes(id)) favs = favs.filter(x=>x!==id);
+  else favs.push(id);
+  saveFavs(favs);
+  renderAfisha(currentFilter);
+}
+
+function updateCounters(){
+  const favs = getFavs();
+  const fc = document.getElementById('favCount');
+  const uc = document.getElementById('upcomingCount');
+  if(fc) fc.textContent = favs.length;
+  if(uc) uc.textContent = favs.length;
+
+  let nearest = null;
+  favs.forEach(id=>{
+    const mk = afishaData.find(a=>a.id===id);
+    if(mk && mk.isoDate){
+      if(!nearest || mk.isoDate < nearest.isoDate) nearest = mk;
+    }
+  });
+  const btn = document.getElementById('upcomingBtn');
+  if(btn) btn.title = nearest ? ('Ближайшая запись: ' + nearest.date + ' ' + nearest.time) : 'Пока ничего не выбрано';
+}
+
+document.getElementById('favBtn').onclick = ()=>{
+  const favs = getFavs();
+  if(!favs.length){ alert('Вы пока ничего не добавили в избранное.'); return; }
+  let msg = 'Избранные мастер-классы:\n\n';
+  favs.forEach(id=>{
+    const mk = afishaData.find(a=>a.id===id);
+    if(mk){
+      const c = craftsData[mk.craft];
+      msg += '• ' + c.title + ' — ' + mk.date + ', ' + mk.time + ' (' + mk.price + ' ₽)\n';
+    }
+  });
+  alert(msg);
+};
+
+document.getElementById('upcomingBtn').onclick = ()=>{
+  const favs = getFavs();
+  if(!favs.length){ alert('Пока нет запланированных записей.'); return; }
+  let msg = 'Предстоящие записи:\n\n';
+  favs.forEach(id=>{
+    const mk = afishaData.find(a=>a.id===id);
+    if(mk){
+      const c = craftsData[mk.craft];
+      let diffTxt = '';
+      if(mk.isoDate){
+        const diff = Math.ceil((new Date(mk.isoDate) - new Date()) / (1000*60*60*24));
+        diffTxt = diff >= 0 ? ' (через ' + diff + ' дн.)' : ' (прошло)';
+      }
+      msg += '• ' + c.title + ' — ' + mk.date + ', ' + mk.time + diffTxt + '\n';
+    }
+  });
+  alert(msg);
+};
+
 renderAfisha(null);
+updateCounters();
 </script>
 
 <script>
