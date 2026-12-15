@@ -45,6 +45,12 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 .afisha-meta{font-size:12.5px;color:#555;line-height:1.45}
 .afisha-price{font-weight:700;color:var(--dark-red);margin-top:6px;font-size:14px}
 .afisha-body button{margin-top:10px;width:100%;padding:10px;border:none;border-radius:10px;background:var(--red);color:#fff;font-weight:700;cursor:pointer;font-size:13px}
+.gallery{position:relative;height:180px;overflow:hidden;background:#f1e6cc}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.g-prev,.g-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.35);color:#fff;border:none;width:30px;height:42px;font-size:20px;cursor:pointer;border-radius:6px}
+.g-prev{left:6px}
+.g-next{right:6px}
+.g-count{position:absolute;bottom:6px;right:8px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;padding:2px 6px;border-radius:999px}
 #map{height:340px;border-radius:16px;border:1px solid var(--border);margin-bottom:14px}
 .route-list{display:grid;gap:10px}
 .route-box{border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff;margin-bottom:10px}
@@ -105,7 +111,7 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 
   <section class="panel" id="panel-works">
     <h1>Примеры работ мастеров</h1>
-    <p class="lead">Изделия, которые можно сделать на мастер-классах и приобрести у мастеров Мордовии.</p>
+    <p class="lead">История ремёсел и что можно сделать своими руками на мастер-классах.</p>
     <div id="worksList" class="afisha-list"></div>
   </section>
 
@@ -180,25 +186,45 @@ const craftsData = {
 };
 
 const afishaData = [
-  {id:"mk1",date:"20 января 2026",isoDate:"2026-01-20",time:"11:00",craft:"wood",place:"Подлесная Тавла",teacher:"Союз «Эрмезь»",work:"Резная шкатулка",price:1500,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><rect x="120" y="70" width="160" height="80" rx="10" fill="#8b5a2b"/><circle cx="200" cy="110" r="14" fill="#d4af37"/></svg>`},
-  {id:"mk2",date:"25 января 2026",isoDate:"2026-01-25",time:"14:00",craft:"matryoshka",place:"Теньгушево",teacher:"Теньгушевские мастера",work:"Роспись матрёшки",price:1200,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="200" cy="110" rx="38" ry="55" fill="#b3122c"/><circle cx="200" cy="70" r="24" fill="#f5d7a1"/></svg>`},
-  {id:"mk3",date:"1 февраля 2026",isoDate:"2026-02-01",time:"12:00",craft:"valenki",place:"Урусово",teacher:"Урусовские мастера",work:"Валяние валенок",price:1800,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><rect x="140" y="80" width="50" height="70" fill="#9aa7b5"/><rect x="210" y="80" width="50" height="70" fill="#7f8c9b"/></svg>`},
-  {id:"mk4",date:"8 февраля 2026",isoDate:"2026-02-08",time:"15:00",craft:"embroidery",place:"Саранск",teacher:"Мастера вышивки",work:"Мордовская вышивка",price:1300,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><g stroke="#b3122c" stroke-width="5" fill="none"><path d="M80 100 l30 -30 l30 30 l-30 30 z"/><path d="M180 100 l30 -30 l30 30 l-30 30 z"/><path d="M280 100 l30 -30 l30 30 l-30 30 z"/></g></svg>`},
-  {id:"mk5",date:"15 февраля 2026",isoDate:"2026-02-15",time:"13:00",craft:"ceramics",place:"Саранск",teacher:"Гончары Мордовии",work:"Глиняная игрушка",price:1400,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><ellipse cx="200" cy="120" rx="50" ry="40" fill="#c07a4a"/></svg>`},
-  {id:"mk6",date:"22 февраля 2026",isoDate:"2026-02-22",time:"11:30",craft:"lapti",place:"Мордовия",teacher:"Мастера плетения",work:"Плетение лаптей",price:1000,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M120 120 q40 -40 80 0 q40 40 80 0" fill="none" stroke="#8a6b3a" stroke-width="8"/></svg>`},
-  {id:"mk7",date:"1 марта 2026",isoDate:"2026-03-01",time:"12:00",craft:"wood",place:"Подлесная Тавла",teacher:"Союз «Эрмезь»",work:"Резьба ложки",price:900,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><ellipse cx="150" cy="100" rx="30" ry="22" fill="#8b5a2b"/><rect x="175" y="94" width="120" height="12" rx="6" fill="#a9713a"/></svg>`},
-  {id:"mk8",date:"8 марта 2026",isoDate:"2026-03-08",time:"14:00",craft:"embroidery",place:"Саранск",teacher:"Мастера вышивки",work:"Вышивка бисером",price:1600,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><circle cx="200" cy="100" r="30" fill="#b3122c"/></svg>`},
-  {id:"mk9",date:"15 марта 2026",isoDate:"2026-03-15",time:"11:00",craft:"valenki",place:"Урусово",teacher:"Урусовские мастера",work:"Панно из шерсти",price:2100,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><rect x="110" y="60" width="180" height="90" rx="10" fill="#9aa7b5"/></svg>`},
-  {id:"mk10",date:"22 марта 2026",isoDate:"2026-03-22",time:"13:30",craft:"ceramics",place:"Саранск",teacher:"Гончары Мордовии",work:"Гончарный круг",price:1700,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><path d="M150 70 q50 -20 100 0 v80 q-50 20 -100 0 z" fill="#c07a4a"/></svg>`},
-  {id:"mk11",date:"29 марта 2026",isoDate:"2026-03-29",time:"12:00",craft:"matryoshka",place:"Теньгушево",teacher:"Теньгушевские мастера",work:"Семейная матрёшка",price:2400,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="200" cy="105" rx="30" ry="46" fill="#8a0d21"/></svg>`},
-  {id:"mk12",date:"5 апреля 2026",isoDate:"2026-04-05",time:"11:00",craft:"lapti",place:"Мордовия",teacher:"Мастера плетения",work:"Корзина из лозы",price:1100,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M140 90 q60 -40 120 0 l-15 80 h-90 z" fill="#a9854a"/></svg>`}
+  {id:"mk1",date:"20 января 2026",time:"11:00",craft:"wood",place:"Подлесная Тавла",teacher:"Союз «Эрмезь»",work:"Резная шкатулка",price:1500,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><rect x="120" y="70" width="160" height="80" rx="10" fill="#8b5a2b"/><circle cx="200" cy="110" r="14" fill="#d4af37"/></svg>`},
+  {id:"mk2",date:"25 января 2026",time:"14:00",craft:"matryoshka",place:"Теньгушево",teacher:"Теньгушевские мастера",work:"Роспись матрёшки",price:1200,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="200" cy="110" rx="38" ry="55" fill="#b3122c"/><circle cx="200" cy="70" r="24" fill="#f5d7a1"/></svg>`},
+  {id:"mk3",date:"1 февраля 2026",time:"12:00",craft:"valenki",place:"Урусово",teacher:"Урусовские мастера",work:"Валяние валенок",price:1800,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><rect x="140" y="80" width="50" height="70" fill="#9aa7b5"/><rect x="210" y="80" width="50" height="70" fill="#7f8c9b"/></svg>`},
+  {id:"mk4",date:"8 февраля 2026",time:"15:00",craft:"embroidery",place:"Саранск",teacher:"Мастера вышивки",work:"Мордовская вышивка",price:1300,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><g stroke="#b3122c" stroke-width="5" fill="none"><path d="M80 100 l30 -30 l30 30 l-30 30 z"/><path d="M180 100 l30 -30 l30 30 l-30 30 z"/><path d="M280 100 l30 -30 l30 30 l-30 30 z"/></g></svg>`},
+  {id:"mk5",date:"15 февраля 2026",time:"13:00",craft:"ceramics",place:"Саранск",teacher:"Гончары Мордовии",work:"Глиняная игрушка",price:1400,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><ellipse cx="200" cy="120" rx="50" ry="40" fill="#c07a4a"/></svg>`},
+  {id:"mk6",date:"22 февраля 2026",time:"11:30",craft:"lapti",place:"Мордовия",teacher:"Мастера плетения",work:"Плетение лаптей",price:1000,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M120 120 q40 -40 80 0 q40 40 80 0" fill="none" stroke="#8a6b3a" stroke-width="8"/></svg>`},
+  {id:"mk7",date:"1 марта 2026",time:"12:00",craft:"wood",place:"Подлесная Тавла",teacher:"Союз «Эрмезь»",work:"Резьба ложки",price:900,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><ellipse cx="150" cy="100" rx="30" ry="22" fill="#8b5a2b"/><rect x="175" y="94" width="120" height="12" rx="6" fill="#a9713a"/></svg>`},
+  {id:"mk8",date:"8 марта 2026",time:"14:00",craft:"embroidery",place:"Саранск",teacher:"Мастера вышивки",work:"Вышивка бисером",price:1600,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><circle cx="200" cy="100" r="30" fill="#b3122c"/></svg>`},
+  {id:"mk9",date:"15 марта 2026",time:"11:00",craft:"valenki",place:"Урусово",teacher:"Урусовские мастера",work:"Панно из шерсти",price:2100,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><rect x="110" y="60" width="180" height="90" rx="10" fill="#9aa7b5"/></svg>`},
+  {id:"mk10",date:"22 марта 2026",time:"13:30",craft:"ceramics",place:"Саранск",teacher:"Гончары Мордовии",work:"Гончарный круг",price:1700,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><path d="M150 70 q50 -20 100 0 v80 q-50 20 -100 0 z" fill="#c07a4a"/></svg>`},
+  {id:"mk11",date:"29 марта 2026",time:"12:00",craft:"matryoshka",place:"Теньгушево",teacher:"Теньгушевские мастера",work:"Семейная матрёшка",price:2400,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="200" cy="105" rx="30" ry="46" fill="#8a0d21"/></svg>`},
+  {id:"mk12",date:"5 апреля 2026",time:"11:00",craft:"lapti",place:"Мордовия",teacher:"Мастера плетения",work:"Корзина из лозы",price:1100,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M140 90 q60 -40 120 0 l-15 80 h-90 z" fill="#a9854a"/></svg>`}
 ];
 
 const worksData = [
-  {craft:"wood", title:"Работа мастера — резьба по дереву", master:"Союз «Эрмезь», Подлесная Тавла", price:"от 1500 ₽", img:"f22522f7-f9c0-5910-aabe-558fcefee01b.jfif", history:"Тавлинская резьба по дереву известна с XIX века. Мастера села Подлесная Тавла сохраняют традиции объёмной резьбы и мордовского орнамента."},
-  {craft:"matryoshka", title:"Работа мастера — роспись", master:"Теньгушевские мастера", price:"от 1200 ₽", img:"kzwcfcbjxea.jpg", history:"Теньгушево — центр изготовления матрёшек в Мордовии. Местные мастера расписывают их вручную, используя традиционные цвета и узоры."},
-  {craft:"valenki", title:"Валенки ручной работы", master:"Урусовские мастера", price:"от 1800 ₽", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><path d="M130 80 q20 -30 50 -10 v70 h-50 z" fill="#9aa7b5"/><path d="M200 80 q20 -30 50 -10 v70 h-50 z" fill="#7f8c9b"/><rect x="120" y="140" width="150" height="10" fill="#5b6672"/></svg>`, history:"Урусово — старинный центр валяльного промысла. Валенки валяют из овечьей шерсти вручную, передавая навыки из поколения в поколение."},
-  {craft:"lapti", title:"Мордовские лапти", master:"Мастера плетения", price:"от 1000 ₽", svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><path d="M110 110 q45 -45 90 0 q45 45 90 0" fill="none" stroke="#8a6b3a" stroke-width="9"/><path d="M110 135 q45 -45 90 0 q45 45 90 0" fill="none" stroke="#a9854a" stroke-width="6"/></svg>`, history:"Мордовские лапти отличаются косым плетением и характерными узорами. Их плели из лыка и носили в повседневной жизни."}
+  {craft:"wood", title:"Резьба по дереву",
+   history:"Тавлинская резьба известна с XIX века. Мастера Подлесной Тавлы сохраняют традиции объёмной резьбы и мордовского орнамента.",
+   can:"На мастер-классе можно вырезать шкатулку, ложку или орнаментальное панно.",
+   images:["резьба 1.jpeg","резьба 2.jpeg"]},
+  {craft:"matryoshka", title:"Роспись матрёшек",
+   history:"Теньгушево — центр изготовления матрёшек. Местные мастера расписывают их вручную традиционными узорами.",
+   can:"На занятии вы распишете свою матрёшку или целый семейный набор.",
+   images:["роспись 2.jpg"]},
+  {craft:"valenki", title:"Валяние валенок",
+   history:"Урусово — старинный центр валяльного промысла. Валенки валяют из овечьей шерсти вручную.",
+   can:"Можно свалять валенки, панно или игрушку из шерсти.",
+   images:["валяние 1.jpg","валяние 2.jpg"]},
+  {craft:"lapti", title:"Плетение из лозы и лаптей",
+   history:"Мордовские лапти отличаются косым плетением и характерными узорами.",
+   can:"На мастер-классе плетут лапти, корзины и небольшие изделия из лозы.",
+   images:["плетение 1.jpg","плетение 2.jpg"]},
+  {craft:"ceramics", title:"Художественная керамика",
+   history:"Гончарное дело — древнее ремесло Мордовии. Изделия украшают мордовским орнаментом.",
+   can:"Можно слепить глиняную игрушку, горшок или поработать на гончарном круге.",
+   images:["керамика 1.jfif","керамика 2.jpg"]},
+  {craft:"embroidery", title:"Мордовская вышивка и ткачество",
+   history:"Национальная вышивка с орнаментом — важная часть культуры мордвы.",
+   can:"На мастер-классе вы освоите базовые приёмы вышивки и ткачества.",
+   images:["вышивка 1.jfif","вышивка 2.jpg"]}
 ];
 
 const places = [
@@ -248,8 +274,8 @@ const faqData = [
   {q:"Можно мастер-класс на заказ?",a:"Да, обсуждается с мастером."},
   {q:"Для школьной группы?",a:"Да, принимаем школьные группы."},
   {q:"Можно семьёй?",a:"Да, семейные группы приветствуются."},
-   {q:"Сколько стоит для ребёнка?",a:"Уточняйте в мастерской."},
-  {q:"Есть в будни?",a:"Да, по договорённости."},
+  {q:"Сколько стоит для ребёнка?",a:"Уточняйте в мастерской."},
+    {q:"Есть в будни?",a:"Да, по договорённости с мастером."},
   {q:"Можно купить сувенир?",a:"Да, у мастеров есть готовые изделия."},
   {q:"Как связаться с мастером?",a:"Через контакты мастерской на вкладке «Запись»."},
   {q:"Что если опоздаю?",a:"Предупредите мастерскую по телефону."},
@@ -384,21 +410,38 @@ Object.entries(craftsData).forEach(([key,c])=>{
 const worksList = document.getElementById('worksList');
 if(worksList){
   worksData.forEach(item=>{
-    const c = craftsData[item.craft];
     const card = document.createElement('div');
-    card.className='afisha-card';
-    const media = item.img
-      ? `<img src="${item.img}" alt="${item.title}">`
-      : item.svg;
+    card.className = 'afisha-card';
+    const imgs = item.images || [];
+    const mediaHtml = imgs.length
+      ? `<div class="gallery">
+           <img id="g_${item.craft}" src="${imgs[0]}" alt="${item.title}" data-idx="0">
+           ${imgs.length>1 ? `<button class="g-prev" data-craft="${item.craft}">‹</button>
+             <button class="g-next" data-craft="${item.craft}">›</button>
+             <span class="g-count" id="gc_${item.craft}">1 / ${imgs.length}</span>` : ''}
+         </div>`
+      : `<div class="afisha-img">${item.svg||''}</div>`;
     card.innerHTML = `
-      <div class="afisha-img">${media}</div>
+      ${mediaHtml}
       <div class="afisha-body">
-        <div class="afisha-date">${c.title}</div>
-        <div class="afisha-title">${item.title}</div>
-        <div class="afisha-meta"><strong>Мастер:</strong> ${item.master}<br><strong>История:</strong> ${item.history}</div>
-        <div class="afisha-price">${item.price}</div>
+        <div class="afisha-date">${item.title}</div>
+        <div class="afisha-meta"><strong>История:</strong> ${item.history}<br><strong>Что можно сделать:</strong> ${item.can}</div>
       </div>`;
     worksList.appendChild(card);
+  });
+
+  worksList.querySelectorAll('.g-prev, .g-next').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const key = btn.dataset.craft;
+      const item = worksData.find(w=>w.craft===key);
+      const imgEl = document.getElementById('g_'+key);
+      const countEl = document.getElementById('gc_'+key);
+      let idx = parseInt(imgEl.dataset.idx || '0', 10);
+      idx = btn.classList.contains('g-next') ? (idx+1)%item.images.length : (idx-1+item.images.length)%item.images.length;
+      imgEl.src = item.images[idx];
+      imgEl.dataset.idx = idx;
+      countEl.textContent = (idx+1) + ' / ' + item.images.length;
+    });
   });
 }
 
@@ -573,7 +616,5 @@ renderAfisha(null);
   addMsg('Здравствуйте! Спросите меня о ремёслах Мордовии, мастер-классах, стоимости или проезде.', false);
 })();
 </script>
-</body>
-</html>
 </body>
 </html>
