@@ -269,8 +269,6 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
   <button id="chatOpen" style="width:56px;height:56px;border-radius:50%;background:#b3122c;color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);">💬</button>
 </div>
 
-<script src="https://unpkg.com/gigachat/dist/gigachat.min.js"></script>
-
 <script>
 const craftsData = {
   wood:{title:"Резьба по дереву",place:"Подлесная Тавла",desc:"Союз «Эрмезь»",phone:"+7 (8342) 12-34-56",email:"ermez@mordovia-crafts.ru"},
@@ -300,7 +298,7 @@ const afishaData = [
   {id:"mk16",date:"3 мая 2027",isoDate:"2027-05-03",time:"15:00",craft:"embroidery",place:"Саранск",teacher:"Мастера вышивки",work:"Ткачество поясов",price:1400,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><path d="M80 100 h240" stroke="#b3122c" stroke-width="8"/></svg>`},
   {id:"mk17",date:"10 мая 2027",isoDate:"2027-05-10",time:"13:00",craft:"ceramics",place:"Саранск",teacher:"Гончары Мордовии",work:"Тарелка с орнаментом",price:1600,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f3e7d7"/><ellipse cx="200" cy="110" rx="70" ry="40" fill="#c07a4a"/></svg>`},
   {id:"mk18",date:"17 мая 2027",isoDate:"2027-05-17",time:"11:00",craft:"lapti",place:"Мордовия",teacher:"Мастера плетения",work:"Плетение сумки",price:1300,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#eef3e7"/><rect x="140" y="70" width="120" height="90" rx="10" fill="#a9854a"/></svg>`},
-  {id:"mk19",date:"24 мая 2027",isoDate:"2027-05-24",time:"12:00",craft:"wood",place:"Подлесная Тавла",teacher:"Союз «Эрмезь»",work:"Резьба наличника",price:1800,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><rect x="90" y="50" width="220" height="100" rx="10" fill="#8b5a2b"/></svg>`},
+   {id:"mk19",date:"24 мая 2027",isoDate:"2027-05-24",time:"12:00",craft:"wood",place:"Подлесная Тавла",teacher:"Союз «Эрмезь»",work:"Резьба наличника",price:1800,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#f1e6cc"/><rect x="90" y="50" width="220" height="100" rx="10" fill="#8b5a2b"/></svg>`},
   {id:"mk20",date:"31 мая 2027",isoDate:"2027-05-31",time:"14:00",craft:"matryoshka",place:"Теньгушево",teacher:"Теньгушевские мастера",work:"Матрёшка-сувенир",price:1000,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fdecef"/><ellipse cx="200" cy="105" rx="34" ry="50" fill="#b3122c"/></svg>`},
   {id:"mk21",date:"7 июня 2027",isoDate:"2027-06-07",time:"11:00",craft:"valenki",place:"Урусово",teacher:"Урусовские мастера",work:"Валенки с узором",price:2200,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#e8eef5"/><rect x="140" y="80" width="50" height="70" fill="#9aa7b5"/><rect x="210" y="80" width="50" height="70" fill="#7f8c9b"/></svg>`},
   {id:"mk22",date:"14 июня 2027",isoDate:"2027-06-14",time:"15:00",craft:"embroidery",place:"Саранск",teacher:"Мастера вышивки",work:"Вышивка рушника",price:1700,svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#fff"/><g stroke="#b3122c" stroke-width="5" fill="none"><path d="M120 100 l30 -30 l30 30 l-30 30 z"/><path d="M220 100 l30 -30 l30 30 l-30 30 z"/></g></svg>`},
@@ -686,12 +684,47 @@ updateCounters();
   const chatInput = document.getElementById('chatInput');
   const chatSend = document.getElementById('chatSend');
 
-  const gigachatClient = new GigaChat({
-    timeout: 600,
-    model: 'GigaChat',
-    credentials: 'MDFhMjdmZTMtMmIxNi03YjFkLWE2OGUtMTk5ZGMwOWMwOTViOmJlNzdmODNkLTAxYmMtNDU0My04YTkxLWI3ZmI2MTc5MWRhNQ==',
-    dangerouslyAllowBrowser: true,
-  });
+  const GIGACHAT_AUTH_KEY = 'MDFhMjdmZTMtMmIxNi03YjFkLWE2OGUtMTk5ZGMwOWMwOTViOmJlNzdmODNkLTAxYmMtNDU0My04YTkxLWI3ZmI2MTc5MWRhNQ==';
+
+  async function getGigaChatToken(){
+    const res = await fetch('https://ngw.devices.sberbank.ru:9443/api/v2/oauth', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'Accept': 'application/json',
+        'RqUID': crypto.randomUUID(),
+        'Authorization': 'Basic ' + GIGACHAT_AUTH_KEY,
+      },
+      body: 'scope=GIGACHAT_API_PERS',
+    });
+    const data = await res.json();
+    return data.access_token;
+  }
+
+  async function findAnswer(question){
+    try {
+      const token = await getGigaChatToken();
+      const res = await fetch('https://api.giga.chat/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token,
+        },
+        body: JSON.stringify({
+          model: 'GigaChat',
+          messages: [
+            { role: 'system', content: 'Ты — помощник по ремёслам Мордовии. Отвечай кратко и по делу.' },
+            { role: 'user', content: question },
+          ],
+          temperature: 0.7,
+        }),
+      });
+      const data = await res.json();
+      return data.choices?.[0]?.message?.content || 'Не удалось получить ответ.';
+    } catch (e) {
+      return 'Ошибка соединения с нейросетью. Проверьте интернет и попробуйте снова.';
+    }
+  }
 
   function addMsg(text, isUser){
     const div = document.createElement('div');
@@ -706,21 +739,6 @@ updateCounters();
     div.textContent = text;
     chatMessages.appendChild(div);
     chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
-
-  async function findAnswer(question){
-    try {
-      const response = await gigachatClient.chat({
-        messages: [
-          { role: 'system', content: 'Ты — помощник по ремёслам Мордовии. Отвечай кратко и по делу.' },
-          { role: 'user', content: question },
-        ],
-        temperature: 0.7,
-      });
-      return response.choices?.[0]?.message?.content || 'Не удалось получить ответ. Попробуйте позже.';
-    } catch (e) {
-      return 'Ошибка соединения с нейросетью. Проверьте интернет и попробуйте снова.';
-    }
   }
 
   chatOpen.onclick = () => { chatWindow.style.display = 'flex'; chatOpen.style.display = 'none'; };
