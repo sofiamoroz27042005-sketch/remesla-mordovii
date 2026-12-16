@@ -24,17 +24,10 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color
 
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:10px;background:#fff}
 .logo{display:flex;align-items:center;gap:10px;position:relative}
-.logo-icon{
-  width:42px;height:42px;border-radius:12px;overflow:hidden;flex:0 0 42px;
-  background:#fff;display:flex;align-items:center;justify-content:center;
-}
+.logo-icon{width:42px;height:42px;border-radius:12px;overflow:hidden;flex:0 0 42px;background:#fff;display:flex;align-items:center;justify-content:center}
 .logo-icon img{width:100%;height:100%;object-fit:cover;display:block}
 .logo-text{position:relative}
-.logo-text::before{
-  content:"";position:absolute;left:-6px;top:-16px;width:120px;height:60px;
-  background-image:url('мордовия на фоне.jpg');background-size:contain;background-repeat:no-repeat;
-  opacity:.18;z-index:-1;pointer-events:none;
-}
+.logo-text::before{content:"";position:absolute;left:-6px;top:-16px;width:120px;height:60px;background-image:url('мордовия на фоне.jpg');background-size:contain;background-repeat:no-repeat;opacity:.18;z-index:-1;pointer-events:none}
 .logo-text strong{display:block;font-size:18px;line-height:1.1}
 .logo-text span{font-size:11px;letter-spacing:1.5px;color:var(--muted)}
 .top-actions{display:flex;gap:8px}
@@ -45,14 +38,7 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color
 .tab{flex:1;min-width:78px;text-align:center;padding:12px 8px;border:none;background:transparent;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;font-family:inherit;white-space:nowrap}
 .tab.active{color:var(--text);font-weight:700;border-bottom-color:var(--red)}
 
-.ornament{
-  height:24px;
-  background-image:url('орнамент мордовия.jpg');
-  background-size:auto 100%;
-  background-repeat:repeat-x;
-  background-position:left center;
-  opacity:.9;
-}
+.ornament{height:24px;background-image:url('орнамент мордовия.jpg');background-size:auto 100%;background-repeat:repeat-x;background-position:left center;opacity:.9}
 
 .panel{display:none;padding:16px}
 .panel.active{display:block}
@@ -101,6 +87,70 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 .bottom-nav .ico{font-size:18px;line-height:1}
 .fav-btn{width:42px;height:40px;border:1px solid var(--red);border-radius:10px;background:#fff;color:var(--red);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .fav-btn.active{background:var(--red);color:#fff}
+
+/* ===== ПК-ВЕРСИЯ ===== */
+@media (min-width: 900px){
+  .app{
+    max-width:1200px;
+    margin:24px auto;
+    border-radius:20px;
+    padding-bottom:24px;
+    display:grid;
+    grid-template-columns:260px 1fr;
+    grid-template-areas:
+      "top top"
+      "tabs content"
+      "nav content";
+    box-shadow:0 20px 60px rgba(0,0,0,.12);
+  }
+  .topbar{grid-area:top;border-bottom:1px solid var(--border);padding:18px 24px}
+  .logo-icon{width:52px;height:52px;flex:0 0 52px;border-radius:14px}
+  .logo-text strong{font-size:22px}
+  .logo-text span{font-size:12px}
+  .tabs{
+    grid-area:tabs;
+    flex-direction:column;
+    gap:4px;
+    padding:16px;
+    border-bottom:none;
+    border-right:1px solid var(--border);
+    overflow:visible;
+    background:#fff;
+  }
+  .tab{
+    text-align:left;
+    padding:12px 16px;
+    border-radius:10px;
+    border-bottom:none;
+    font-size:14px;
+    min-width:0;
+  }
+  .tab.active{
+    background:#fdecef;
+    color:var(--red);
+    border-bottom:none;
+  }
+  .ornament{display:none}
+  .panel{
+    grid-area:content;
+    padding:24px 32px;
+    overflow:visible;
+  }
+  .bottom-nav{display:none}
+  .grid2{grid-template-columns:repeat(3, 1fr)}
+  .afisha-list{grid-template-columns:repeat(2, 1fr)}
+  .afisha-img,.gallery{height:200px}
+  h1{font-size:32px}
+  #map{height:460px}
+  .route-list{grid-template-columns:repeat(2, 1fr)}
+  #faqList{columns:2;column-gap:16px}
+  .faq-item{break-inside:avoid}
+}
+
+@media (min-width: 1300px){
+  .grid2{grid-template-columns:repeat(4, 1fr)}
+  .afisha-list{grid-template-columns:repeat(3, 1fr)}
+}
 </style>
 </head>
 <body>
@@ -701,7 +751,7 @@ updateCounters();
       + '2) Выберите нужный мастер-класс в списке.\n'
       + '3) Под ним появится карточка «Контакты мастерской» с телефоном и email.\n'
       + '4) Позвоните или напишите — мастер подтвердит дату, время, стоимость и ответит на вопросы.\n\n'
-      + 'Также посмотрите вкладки «Афиша», «Карта» и «FAQ» — там много полезной информации.';
+      + 'Также посмотрите вкладки «Афиша», «Карта» и «Частые вопросы» — там много полезной информации.';
     const sentences = pageText.split(/[.!?\n]+/).map(s=>s.trim()).filter(s=>s.length>15);
     let best = null, bestScore = 0;
     sentences.forEach(s=>{
@@ -725,7 +775,7 @@ updateCounters();
       + '2) Выберите нужный мастер-класс в списке.\n'
       + '3) Под ним появится карточка «Контакты мастерской» с телефоном и email.\n'
       + '4) Позвоните или напишите — мастер подтвердит дату, время, стоимость и ответит на вопросы.\n\n'
-      + 'Также посмотрите вкладки «Афиша», «Карта» и «FAQ» — там много полезной информации.';
+      + 'Также посмотрите вкладки «Афиша», «Карта» и «Частые вопросы» — там много полезной информации.';
   }
 
   chatOpen.onclick = () => { chatWindow.style.display = 'flex'; chatOpen.style.display = 'none'; };
