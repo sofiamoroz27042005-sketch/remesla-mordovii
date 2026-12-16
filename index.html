@@ -51,7 +51,7 @@ body{
 
 .ornament{height:24px;background-image:url('орнамент мордовия.jpg');background-size:auto 100%;background-repeat:repeat-x;background-position:left center;opacity:.9}
 
-.panel{display:none;padding:16px}
+.panel{display:none;padding:16px;background:#fff}
 .panel.active{display:block}
 h1{font-size:26px;line-height:1.15;margin:0 0 8px}
 h2{font-size:18px;margin:18px 0 10px}
@@ -268,6 +268,8 @@ p.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
   </div>
   <button id="chatOpen" style="width:56px;height:56px;border-radius:50%;background:#b3122c;color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);">💬</button>
 </div>
+
+<script src="https://unpkg.com/gigachat/dist/gigachat.min.js"></script>
 
 <script>
 const craftsData = {
@@ -684,16 +686,12 @@ updateCounters();
   const chatInput = document.getElementById('chatInput');
   const chatSend = document.getElementById('chatSend');
 
-  const stopWords = new Set(['как','что','где','это','для','или','при','про','мне','меня','если','можно','ли','на','по','из','до','от','у','в','с','а','и','не','то','же','бы','вы','мы','они','он','она']);
-  const synonyms = {
-    'ребен':'дет','дети':'дет','дет':'дет','школьник':'дет','детск':'дет',
-    'цена':'стоим','стоимост':'стоим','стоит':'стоим','стоят':'стоим','почем':'стоим',
-    'доехать':'добрат','добраться':'добрат','проезд':'добрат','транспорт':'добрат','ехать':'добрат','доехат':'добрат',
-    'запис':'брон','забронир':'брон','бронир':'брон',
-    'длит':'время','длительность':'время',
-    'мастеркласс':'мастер-класс','мк':'мастер-класс',
-    'выбрать':'выбор','какое':'выбор','какой':'выбор','лучше':'выбор'
-  };
+  const gigachatClient = new GigaChat({
+    timeout: 600,
+    model: 'GigaChat',
+    credentials: 'MDFhMjdmZTMtMmIxNi03YjFkLWE2OGUtMTk5ZGMwOWMwOTViOmJlNzdmODNkLTAxYmMtNDU0My04YTkxLWI3ZmI2MTc5MWRhNQ==',
+    dangerouslyAllowBrowser: true,
+  });
 
   function addMsg(text, isUser){
     const div = document.createElement('div');
@@ -710,83 +708,19 @@ updateCounters();
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
-  function getPageText(){
-    const app = document.querySelector('.app');
-    return app ? app.innerText.toLowerCase() : document.body.innerText.toLowerCase();
-  }
-
-  function normalize(word){
-    word = word.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9\-]/gi,'');
-    word = word.replace(/(ами|ями|ого|его|ому|ему|ыми|ими|иями|иях|ах|ях|ов|ев|ей|ой|ый|ий|ая|яя|ое|ее|ую|юю|ом|ем|ам|ям|ы|и|а|я|о|е|у|ю|ь|ъ)$/,'');
-    return word;
-  }
-
-  function tokenize(text){
-    return text.toLowerCase().replace(/ё/g,'е').split(/[^а-яa-z0-9\-]+/).map(normalize).filter(w=>w.length>1 && !stopWords.has(w));
-  }
-
-  function expand(words){
-    const set = new Set(words);
-    words.forEach(w=>{
-      Object.keys(synonyms).forEach(k=>{
-        if(w.startsWith(k)) synonyms[k].split(',').forEach(s=>set.add(normalize(s)));
+  async function findAnswer(question){
+    try {
+      const response = await gigachatClient.chat({
+        messages: [
+          { role: 'system', content: 'Ты — помощник по ремёслам Мордовии. Отвечай кратко и по делу.' },
+          { role: 'user', content: question },
+        ],
+        temperature: 0.7,
       });
-    });
-    return [...set];
-  }
-
-  function findAnswer(question){
-    const qNorm = question.toLowerCase().replace(/ё/g,'е').trim();
-    if(!qNorm) return 'Пожалуйста, задайте вопрос подробнее.';
-
-    if(typeof faqData !== 'undefined' && Array.isArray(faqData)){
-      let bestFaq = null, bestFaqScore = 0;
-      faqData.forEach(item=>{
-        const fq = item.q.toLowerCase().replace(/ё/g,'е');
-        if(qNorm.includes(fq) || fq.includes(qNorm)){ bestFaq = item; bestFaqScore = 999; return; }
-        const qw = new Set(tokenize(qNorm));
-        const fw = tokenize(fq);
-        let match = 0;
-         fw.forEach(w=>{ if(qw.has(w) || [...qw].some(x=>x.startsWith(w)||w.startsWith(x))) match++; });
-        const score = match / Math.max(fw.length, 1);
-        if(score > bestFaqScore && match >= 2){ bestFaqScore = score; bestFaq = item; }
-      });
-      if(bestFaq && bestFaqScore >= 0.5) return bestFaq.a;
+      return response.choices?.[0]?.message?.content || 'Не удалось получить ответ. Попробуйте позже.';
+    } catch (e) {
+      return 'Ошибка соединения с нейросетью. Проверьте интернет и попробуйте снова.';
     }
-
-    const pageText = getPageText();
-    const words = expand(tokenize(qNorm));
-    if(!words.length) return 'Я не смог точно ответить на этот вопрос. Лучше уточните это у самого мастера — так вы получите точную информацию.\n\n'
-      + '📞 Как связаться с мастером:\n'
-      + '1) Откройте вкладку «Запись» (внизу или сверху).\n'
-      + '2) Выберите нужный мастер-класс в списке.\n'
-      + '3) Под ним появится карточка «Контакты мастерской» с телефоном и email.\n'
-      + '4) Позвоните или напишите — мастер подтвердит дату, время, стоимость и ответит на вопросы.\n\n'
-      + 'Также посмотрите вкладки «Афиша», «Карта» и «Частые вопросы» — там много полезной информации.';
-    const sentences = pageText.split(/[.!?\n]+/).map(s=>s.trim()).filter(s=>s.length>15);
-    let best = null, bestScore = 0;
-    sentences.forEach(s=>{
-      const sNorm = s.toLowerCase().replace(/ё/g,'е');
-      const sWords = tokenize(sNorm);
-      let score = 0;
-      words.forEach(w=>{
-        if(sWords.some(sw=>sw.startsWith(w) || w.startsWith(sw))) score += 1.5;
-        else if(sNorm.includes(w)) score += 1;
-      });
-      if(score > bestScore){ bestScore = score; best = s; }
-    });
-
-    if(best && bestScore >= 2){
-      return best.charAt(0).toUpperCase() + best.slice(1) + (best.endsWith('.')?'':'.');
-    }
-
-    return 'Я не смог точно ответить на этот вопрос. Лучше уточните это у самого мастера — так вы получите точную информацию.\n\n'
-      + '📞 Как связаться с мастером:\n'
-      + '1) Откройте вкладку «Запись» (внизу или сверху).\n'
-      + '2) Выберите нужный мастер-класс в списке.\n'
-      + '3) Под ним появится карточка «Контакты мастерской» с телефоном и email.\n'
-      + '4) Позвоните или напишите — мастер подтвердит дату, время, стоимость и ответит на вопросы.\n\n'
-      + 'Также посмотрите вкладки «Афиша», «Карта» и «Частые вопросы» — там много полезной информации.';
   }
 
   chatOpen.onclick = () => { chatWindow.style.display = 'flex'; chatOpen.style.display = 'none'; };
@@ -797,7 +731,7 @@ updateCounters();
     if (!q) return;
     addMsg(q, true);
     chatInput.value = '';
-    setTimeout(() => addMsg(findAnswer(q), false), 150);
+    findAnswer(q).then(ans => addMsg(ans, false));
   }
 
   chatSend.onclick = sendQuestion;
